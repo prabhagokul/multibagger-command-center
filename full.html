@@ -217,8 +217,6 @@
   <button onclick="show('gmv',this)">⑤ Global Market Valuation</button>
   <button onclick="show('holdings',this)">⑥ Holdings Ledger</button>
   <button onclick="show('mf',this)">⑦ Smart-Money MF</button>
-  <button onclick="show('pulse',this)">⑧ Pulse</button>
-  <button onclick="show('allsources',this)">⑨ Sources</button>
   <button id="themeBtn" onclick="toggleTheme()" style="margin-left:auto;">🌙 Dark</button>
 </nav>
 
@@ -229,131 +227,12 @@
   function sizeFrame(id,h){ var f=document.getElementById(id); if(f&&h>200){ f.style.height=(h+24)+'px'; } }
   window.addEventListener('message',function(e){
     var d=e&&e.data; if(!d||typeof d!=='object') return;
-    if(d.__ccFrameHeight){ var map={gmv:'gmvFrame',daily:'dailyFrame',pulse:'pulseFrame'}; sizeFrame(map[d.ccId]||'dailyFrame', +d.__ccFrameHeight); }
+    if(d.__ccFrameHeight){ var map={gmv:'gmvFrame',daily:'dailyFrame'}; sizeFrame(map[d.ccId]||'dailyFrame', +d.__ccFrameHeight); }
   });
 })();
 </script>
 
 <div class="wrap">
-
-  <!-- ===== PANEL 0: PULSE (landing, embedded) ===== -->
-  <section id="pulse" class="panel">
-    <h2>Pulse — what's happening across the Command Center</h2>
-    <div class="sheetstamp" id="st_pulse">Last updated: —</div>
-    <p class="muted">At-a-glance alert feed over every sheet — holdings (200-DMA, stage, orders, guidance), indices &amp; macro, breadth, valuation and smart money — grouped Act / Watch / Good news. Prices are split/demerger-adjusted; nothing is guessed.
-    &nbsp;<a href="command_center_pulse.html" target="_blank" style="font-weight:600">Open full-screen ↗</a></p>
-    <iframe id="pulseFrame" srcdoc="<!DOCTYPE html><html lang=&quot;en&quot;><head><meta charset=&quot;utf-8&quot;>
-<meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;>
-<title>Command Center Pulse</title>
-<style>
-:root{--bg:#0b1016;--panel:#121a24;--panel2:#0f1620;--line:#1f2b38;--txt:#e7eef6;--dim:#8aa0b4;--acc:#2dd4bf;--up:#16c784;--down:#ff5c6c;--amber:#f5b942;--blue:#5aa9ff;}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#0a0f15,#0b1016);color:var(--txt);font:14px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:22px}
-.wrap{max-width:1120px;margin:0 auto}
-h1{font-size:24px;margin:0 0 2px;letter-spacing:.3px}
-.sub{color:var(--dim);font-size:12.5px;margin-bottom:16px}
-.sub b{color:var(--acc)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
-@media(max-width:780px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.tile .tv{font-size:22px;font-weight:800}
-.tile .tl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
-.tile .ts{font-size:11.5px;color:var(--dim);margin-top:3px}
-.tile.pos .tv{color:var(--up)} .tile.neg .tv{color:var(--down)} .tile.mix .tv{color:var(--txt)}
-.sec{margin:0 0 20px}
-.sechead{display:flex;align-items:center;gap:9px;margin:0 0 10px}
-.sechead h2{font-size:15px;margin:0;font-weight:700}
-.pill{font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px}
-.pill.act{color:var(--down);background:rgba(255,92,108,.12)}
-.pill.watch{color:var(--amber);background:rgba(245,185,66,.12)}
-.pill.good{color:var(--up);background:rgba(22,199,132,.12)}
-.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-left-width:3px;border-radius:10px;padding:12px 14px;margin:0 0 9px}
-.sec.act .card{border-left-color:var(--down)}
-.sec.watch .card{border-left-color:var(--amber)}
-.sec.good .card{border-left-color:var(--up)}
-.ci{font-size:18px;line-height:1.2;flex:none}
-.chead{font-weight:650;font-size:13.5px}
-.cdet{color:#cfe0ef;font-size:12.5px;margin-top:3px}
-.csrc{color:var(--dim);font-size:11px;margin-top:5px}
-.csrc span{color:var(--blue)}
-.note{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--dim);font-size:12.5px;margin-top:6px}
-.note b{color:var(--txt)}
-.foot{color:var(--dim);font-size:11px;margin-top:14px}
-</style></head><body><div class=&quot;wrap&quot;>
-
-<h1>Command Center Pulse</h1>
-<div class=&quot;sub&quot;>What's happening across the whole Command Center · <b>25 Nov 2026</b> · holdings, indices &amp;amp; macro, breadth, orders, smart money and concall guidance — only what matters, grouped by urgency.</div>
-
-<div class=&quot;tiles&quot;><div class=&quot;tile pos&quot;><div class=&quot;tv&quot;>+3.9%</div><div class=&quot;tl&quot;>Portfolio P&amp;L</div><div class=&quot;ts&quot;>equity · 10 of 19 in profit</div></div><div class=&quot;tile pos&quot;><div class=&quot;tv&quot;>38%</div><div class=&quot;tl&quot;>Market breadth</div><div class=&quot;ts&quot;>188/491 in Stage 2 · fresh 25 Nov engine</div></div><div class=&quot;tile mix&quot;><div class=&quot;tv&quot;>13 / 6</div><div class=&quot;tl&quot;>Above / below 200-DMA</div><div class=&quot;ts&quot;>holdings</div></div><div class=&quot;tile pos&quot;><div class=&quot;tv&quot;>ETERNAL +34%</div><div class=&quot;tl&quot;>Biggest move</div><div class=&quot;ts&quot;>worst P&amp;L: HFCL −22%</div></div></div>
-
-<div class=&quot;sec act&quot;>
-  <div class=&quot;sechead&quot;><span class=&quot;pill act&quot;>ACT NOW</span><h2>Risk / things turning down</h2></div>
-  <div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🔴</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>GOCOLORS −80% from its all-time high, ~12% below the 200-DMA (Stage 4)</div><div class=&quot;cdet&quot;>Largest drawdown in the book and down 16% from your cost — your weakest holding.</div>
-<div class=&quot;csrc&quot;>Deep drawdown · <span>Holdings · 200-DMA signal</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🔴</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>VEDL in Stage 4 — ~41% below its 200-DMA, −70% from its high (demerger-adjusted)</div><div class=&quot;cdet&quot;>Stage 4 / below the 200-DMA = SELL/review. Figures use Vedanta's post-demerger prices.</div>
-<div class=&quot;csrc&quot;>Below trend · <span>Holdings · 200-DMA signal</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🔴</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>6 of 19 holdings are below their 200-DMA</div><div class=&quot;cdet&quot;>GOCOLORS (Stage 4, ~15% below), VEDL (Stage 4, ~42% below, demerger-adj), TRANSRAILL (Stage 4, −15%), JIOFIN (Stage 4, −6%), PINELABS (Stage 4, −5%), MRPL (Stage 4, −4% — slipped below this run).</div>
-<div class=&quot;csrc&quot;>Below 200-DMA · <span>Holdings · Stage</span></div></div></div>
-</div>
-
-<div class=&quot;sec watch&quot;>
-  <div class=&quot;sechead&quot;><span class=&quot;pill watch&quot;>WATCH</span><h2>Keep an eye on these</h2></div>
-  <div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟡</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>GOCOLORS is down 16% and HFCL 22% from cost — the holdings off more than 15%</div><div class=&quot;cdet&quot;>Worth a thesis check; it is deep in Stage 4 and far below trend. HFCL is the biggest P&amp;L loser (−22% from cost) though it holds Stage 2.</div>
-<div class=&quot;csrc&quot;>Loser · <span>Holdings · P&amp;L</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟡</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>Top 3 positions ≈ 30% of equity: ETERNAL 11.2%, Quality Power 9.3%, Supreme Power 9.0%</div><div class=&quot;cdet&quot;>No single name above 15%, but three capital-goods/new-age names dominate — watch correlation.</div>
-<div class=&quot;csrc&quot;>Concentration · <span>Holdings · Allocation</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟡</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>The rally has pushed several indices up the valuation bands</div><div class=&quot;cdet&quot;>Nifty Pharma is now Overvalued (PE 44.8 vs 10-yr median 35.0, +28%, 85th pct) and Nifty Healthcare Overvalued (100th pct); Nifty Auto and Smallcap 250 have flipped to Slightly overvalued. The broad Nifty 50/500/Next 50/Bank stay Undervalued.</div>
-<div class=&quot;csrc&quot;>Valuation stretching · <span>Daily Checklist · FF Valuation</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟡</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>Both central banks have tightened since the last run</div><div class=&quot;cdet&quot;>RBI hiked the repo 25 bps to 5.50% (7 Oct — first hike since 2023); US Fed funds now 3.75–4.00% (hiked in Sep, held 28 Oct). Both meet again in Dec. Higher rates are a headwind for richly-valued names.</div>
-<div class=&quot;csrc&quot;>Rates higher · <span>Index &amp;amp; Macro</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟡</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>Nasdaq is below its 200-DMA (−16% from ATH); Bitcoin −52%, Gold −34%</div><div class=&quot;cdet&quot;>US stayed soft while India held firm. S&amp;amp;P 500 remains below its 200-DMA. Brent ~$90; US 10Y 4.8%.</div>
-<div class=&quot;csrc&quot;>US &amp;amp; risk assets soft · <span>Index &amp;amp; Macro</span></div></div></div>
-</div>
-
-<div class=&quot;sec good&quot;>
-  <div class=&quot;sechead&quot;><span class=&quot;pill good&quot;>GOOD NEWS</span><h2>Momentum / positives</h2></div>
-  <div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟢</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>ALL 10 Indian indices are now above their 200-DMA — up from 6 on 4 Nov</div><div class=&quot;cdet&quot;>All ten sit above their 200-DMA with Nifty Bank essentially at its all-time high. The broad Nifty 50/500 hold −2% from highs; Nifty IT remains the laggard (−32% from ATH). A broad market, firm into late November.</div>
-<div class=&quot;csrc&quot;>Market broadening out · <span>Index &amp;amp; Macro</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟡</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>Stage-2 breadth held at 38% (188 of 491 Nifty-500 names) at the 25 Nov engine run</div><div class=&quot;cdet&quot;>98 names carry a high RS (≥80); 80 Stage-2 names have a weekly RSI above 60. Momentum has broadened again.</div>
-<div class=&quot;csrc&quot;>Breadth easing · <span>NSE Dashboard · fresh 25 Nov</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟢</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>10 of 19 holdings are in profit; 11 are in Stage 2, above their 200-DMA</div><div class=&quot;cdet&quot;>Led by ETERNAL (+34% from cost, fresh ATH), Quality Power (+18%), BSE (+16%), Gland Pharma (+15%) and Supreme Power. Portfolio equity is +3.9%.</div>
-<div class=&quot;csrc&quot;>Your book is working · <span>Holdings · Stage</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟢</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>Eight of your holdings carry fresh concall guidance — all constructive</div><div class=&quot;cdet&quot;>HFCL RAISED to Sales ≥80%; Supreme Power RAISED (~65–92%); Quality Power NEW ≥50%; Transrail NEW ~20%; Sudeep Pharma NEW (margin ~30%); Gland MAINTAINED ~15%; BSE MAINTAINED (margin 67–68%); Amanta NEW ≥20% (margin ≥25%). (PEAD feed fresh 25 Nov.)</div>
-<div class=&quot;csrc&quot;>Guidance · <span>Daily Checklist · PEAD guidance</span></div></div></div><div class=&quot;card&quot;>
-<div class=&quot;ci&quot;>🟢</div>
-<div class=&quot;cb&quot;><div class=&quot;chead&quot;>HFCL sits on a large order book relative to its last-FY revenue</div><div class=&quot;cdet&quot;>HFCL carries orders ≈108% of last-FY revenue in the 25 Nov FF order tracker. Your other order-book names (Supreme Power, Quality Power, Transrail, Simplex) are outside this run’s stored top-100 list.</div>
-<div class=&quot;csrc&quot;>Big order books · <span>Scan D · FF Order Tracker</span></div></div></div>
-</div>
-
-<div class=&quot;note&quot;><b>How &quot;what changed&quot; works:</b> this is the baseline snapshot. The Pulse saves today's state (each holding's stage &amp;amp; 200-DMA, each index's zone &amp;amp; 200-DMA, breadth %, rates, guidance) and from the <b>next refresh</b> onward flags true transitions — a holding moving Stage 4→2, an index crossing its 200-DMA or hitting an ATH, a valuation zone flipping, a rate move, a breadth jump, or a holding that just raised/lowered guidance — instead of only current state. On integration it will also add: a smart-money fund that just <b>bought or exited</b> a name you hold, and your holdings' sectors rotating into the <b>Leading/Lagging</b> quadrant.</div>
-
-<div class=&quot;foot&quot;>Reads holdings, Daily Checklist (index/macro &amp;amp; PEAD guidance) and Yahoo as of 25 Nov 2026; breadth, Stage data &amp;amp; order book from the last engine run (NSE 25 Nov · FF order tracker 25 Nov). Prices adjusted for splits/demergers; VEDL uses post-demerger prices. Nothing is guessed. Not investment advice.</div>
-
-</div>
-<script>
-/* Report own height to the Command Center so the Pulse sheet flows as one page (no inner scrollbar) */
-function __ph(){try{var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,document.body.offsetHeight);if(window.parent&amp;&amp;window.parent!==window)window.parent.postMessage({__ccFrameHeight:h,ccId:'pulse'},'*');}catch(e){}}
-window.addEventListener('load',__ph);window.addEventListener('resize',__ph);setInterval(__ph,700);setTimeout(__ph,200);
-</script>
-</body></html>" scrolling="no"
-      style="width:100%;height:1100px;min-height:640px;border:1px solid var(--line);border-radius:10px;background:#0b1016;overflow:hidden;display:block"
-      title="Command Center Pulse"></iframe>
-  </section>
 
   <!-- ===== PANEL: DEALS / FII-DII (sheet ①, landing) ===== -->
   <section id="deals" class="panel active">
@@ -2033,170 +1912,6 @@ window.addEventListener('load',__ph);window.addEventListener('resize',__ph);setI
       title="Daily Checklist"></iframe>
   </section>
 
-  <!-- ===== PANEL 8: SOURCES (COMBINED) ===== -->
-
-  <section id="allsources" class="panel">
-    <h2>Sources — everything this Command Center runs on</h2>
-    <div class="sheetstamp" id="st_allsources">Last updated: —</div>
-    <p class="muted">One directory of every data source across both halves of the report, so any number can be traced. Accuracy rule everywhere: only these sources; if one is down, the old value stays with its old date and is flagged — never substituted, never guessed.</p>
-
-    <div class="card"><h3>A · Multibagger Command Center (India small-cap engine)</h3>
-    <table>
-      <tr><th>Source</th><th>Feeds</th><th>Cadence</th></tr>
-      <tr><td>Yahoo Finance (free API)</td><td>NSE weekly prices → 200-DMA / 40-wk SMA, Stage analysis, IBD-style RS percentiles (Nifty 500 / Total Market 746)</td><td>Tue &amp; Fri</td></tr>
-      <tr><td>Company concall summaries / transcripts</td><td>Scan A — forward guidance (≥25% growth test), verdicts PASS / WATCH / REVIEW / FAIL</td><td>Post-results</td></tr>
-      <tr><td>Financially Free order tracker (Company View)</td><td>Scan D — order book ≥40% of last-FY revenue (AI-extracted; verify vs filing before acting)</td><td>Weekly</td></tr>
-      <tr><td>Trendlyne MF holdings</td><td>Smart-Money MF holdings &amp; cross-fund overlap</td><td>Monthly</td></tr>
-    </table></div>
-
-    <div class="card"><h3>B · Global Market Valuation Report (10 markets vs India)</h3>
-    <table>
-      <tr><th>Source</th><th>Feeds</th><th>Rating</th></tr>
-      <tr><td>worldperatio.com</td><td>Index &amp; country current PE + verified 1/5/10/20-yr average PE (SPY/QQQ/DIA + MSCI country-ETF basis)</td><td>8</td></tr>
-      <tr><td>Siblis Research</td><td>Forward PE &amp; earnings-YoY for primary indexes (Nikkei, KOSPI, FTSE 100, DAX, SSE, Hang Seng, Ibovespa, Nifty)</td><td>9</td></tr>
-      <tr><td>GuruFocus / FactSet</td><td>S&amp;P 500 forward PE cross-check &amp; US PE second source</td><td>8</td></tr>
-      <tr><td>Trendlyne · niftyindices.com · screener.in</td><td>India benchmark — Nifty PE + 1/5-yr averages, company fundamentals</td><td>9</td></tr>
-      <tr><td>stockanalysis.com (Fiscal.ai / S&amp;P Global data)</td><td>Company deep-dive: valuations, margins, ROCE/ROE, institutional %, revenue/PAT/EPS growth (annual statements)</td><td>8.5</td></tr>
-      <tr><td>Official exchanges — TWSE, JPX, KRX, B3, ADX, DFM</td><td>Official index PE anchors</td><td>7–9</td></tr>
-      <tr><td>x-rates.com</td><td>FX — USD base, 5 anchor dates (today, −1y, −2y, −3y, −5y)</td><td>7.5</td></tr>
-      <tr><td>Fortune / JM Bullion (spot) · LBMA (history)</td><td>Gold USD/oz; INR/10g = converted international price (ex-duty)</td><td>8</td></tr>
-      <tr><td>SlickCharts</td><td>US index constituent weights</td><td>8</td></tr>
-    </table>
-    <p class="muted" style="font-size:12.5px">The full rated directory with links sits inside the Global Market Valuation sheet → its own <b>Sources</b> tab. Refresh process is locked in the "global-market-valuation-report" skill (Fridays 7 PM).</p></div>
-
-    <!-- ===== C · COLUMN-BY-COLUMN SOURCE MAP ===== -->
-    <div class="card">
-      <h3>C · Column-by-column source map <span class="pill">trace any number</span></h3>
-      <p class="muted" style="font-size:12.5px">For every visible column on every sheet, the <b>last column tells you the exact source</b> — feed name · the specific field it comes from · the website. "In-house" = computed by this tool from the feeds above, not fetched. "You type it" = your own input in the Holdings form.</p>
-
-      <h3 style="font-size:13px">① Scan Board</h3>
-      <p class="muted" style="font-size:12px;margin:2px 0">Stat tiles — <b>746 universe</b> = Yahoo Finance NSE Total-Market list (finance.yahoo.com) · <b>in-band ₹1.5–10k cr</b> = Yahoo market-cap endpoint, cross-checked screener.in · <b>Stage 2 / Scan B / Scan D counts</b> = in-house counts off the tables below.</p>
-      <table>
-        <tr><th>Sub-tab</th><th>Column</th><th>Source — field · website</th></tr>
-        <tr><td rowspan="5"><b>A · Current CAGR</b></td><td>Stock (symbol + name)</td><td>Financially Free — Master Tracker (mastertracker.financiallyfree.in) · tracked-company list</td></tr>
-        <tr><td>P/E</td><td>Financially Free Master Tracker — company-profile P/E (live)</td></tr>
-        <tr><td>Current CAGR</td><td><b>In-house</b> — (FF FY price target ÷ current price)^(1/yrs to end of target FY) − 1; FY targets from the FF Master Tracker</td></tr>
-        <tr><td>Price</td><td>Financially Free Master Tracker — current price (live)</td></tr>
-        <tr><td>Market Cap</td><td>Financially Free Master Tracker — market cap (live), shown in ₹ cr</td></tr>
-        <tr><td rowspan="6"><b>B · Deep-Discount + 200-DMA</b></td><td>Stock</td><td>NSE symbol master (universe_lookup.js)</td></tr>
-        <tr><td>Sector</td><td>NSE / screener.in industry classification (UNIV_SEC)</td></tr>
-        <tr><td>Mkt cap</td><td>Yahoo Finance market-cap endpoint, cross-checked screener.in · finance.yahoo.com (held with old date if the endpoint 401s)</td></tr>
-        <tr><td>off 3y high</td><td>Yahoo Finance weekly closes — 3-yr high calc · finance.yahoo.com</td></tr>
-        <tr><td>off 52w high</td><td>Yahoo Finance weekly closes — 52-wk high calc · finance.yahoo.com</td></tr>
-        <tr><td>vs 200-DMA</td><td>Yahoo Finance weekly closes → 40-wk SMA (=200-DMA) · finance.yahoo.com</td></tr>
-        <tr><td rowspan="3"><b>C · Sector Breadth</b></td><td>Sector</td><td>NSE / screener.in industry classification</td></tr>
-        <tr><td>Stage-2 names (count)</td><td><b>In-house</b> — count off the Stage 2 / RS grid (Yahoo Finance)</td></tr>
-        <tr><td>Breadth (bar)</td><td><b>In-house</b> — count ÷ largest sector count (visual only)</td></tr>
-        <tr><td rowspan="6"><b>D · Order Book</b></td><td>Stock + name</td><td>NSE symbol master + Financially Free tracker</td></tr>
-        <tr><td>Sector</td><td>NSE / screener.in industry classification</td></tr>
-        <tr><td>Mkt cap</td><td>Yahoo Finance market-cap endpoint, cross-checked screener.in · finance.yahoo.com</td></tr>
-        <tr><td>Orders % of last-FY rev</td><td><b>Financially Free</b> order tracker (Company View) — AI-extracted from filings, verify vs filing · financiallyfree.in</td></tr>
-        <tr><td>Last-FY rev ₹cr</td><td>Company filings / screener.in — last-FY revenue</td></tr>
-        <tr><td>Also in</td><td><b>In-house</b> — cross-tag to Scan A / Stage-2 pool</td></tr>
-      </table>
-
-      <h3 style="font-size:13px">② Stage 2 / RS grid</h3>
-      <table>
-        <tr><th>Column</th><th>Source — field · website</th></tr>
-        <tr><td>Stock</td><td>NSE symbol master (universe_lookup.js)</td></tr>
-        <tr><td>Sector</td><td>NSE / screener.in industry classification</td></tr>
-        <tr><td>Mkt cap</td><td>Yahoo Finance market-cap endpoint, cross-checked screener.in · finance.yahoo.com (held at old date on 401)</td></tr>
-        <tr><td>Stage</td><td>Yahoo Finance weekly closes → Weinstein stage on the 40-wk SMA · finance.yahoo.com</td></tr>
-        <tr><td>Wks S2</td><td>Yahoo Finance weekly closes — weeks held in Stage 2 · finance.yahoo.com</td></tr>
-        <tr><td>RS %ile</td><td>Yahoo Finance weekly closes → IBD-style RS percentile within the universe · finance.yahoo.com</td></tr>
-        <tr><td>% from high</td><td>Yahoo Finance weekly closes · finance.yahoo.com</td></tr>
-        <tr><td>vs 200-DMA</td><td>Yahoo Finance weekly closes → 40-wk SMA · finance.yahoo.com</td></tr>
-      </table>
-
-      <h3 style="font-size:13px">③ Holdings Monitor</h3>
-      <table>
-        <tr><th>Column</th><th>Source — field · website</th></tr>
-        <tr><td>Symbol</td><td><b>You type it</b> (Holdings form)</td></tr>
-        <tr><td>Company</td><td>Auto-fill — NSE symbol master / screener.in (editable)</td></tr>
-        <tr><td>Buy ₹</td><td><b>You type it</b></td></tr>
-        <tr><td>Qty</td><td><b>You type it</b></td></tr>
-        <tr><td>Invested</td><td><b>In-house</b> — Buy × Qty</td></tr>
-        <tr><td>LTP ₹</td><td>Yahoo Finance last price (UNIV_PRICE), as of the last refresh · finance.yahoo.com</td></tr>
-        <tr><td>Cur. value</td><td><b>In-house</b> — LTP × Qty</td></tr>
-        <tr><td>P&amp;L</td><td><b>In-house</b> — Cur. value − Invested</td></tr>
-        <tr><td>% of port</td><td><b>In-house</b> — position ÷ total invested</td></tr>
-        <tr><td>Segment</td><td>Auto-fill NSE / screener.in classification, or you type it</td></tr>
-        <tr><td>Verdict</td><td><b>In-house</b> — 200-DMA rule (Yahoo Finance) + Rulebook §7 (guidance-cut check is manual)</td></tr>
-      </table>
-
-      <h3 style="font-size:13px">④ Smart-Money MF Tracker</h3>
-      <p class="muted" style="font-size:12px;margin:2px 0">All holdings, weights, sectors &amp; fund lists = <b>Trendlyne MF holdings</b> (as of <span id="mfSourceAsof">—</span>) · trendlyne.com. The only computed bits are noted below.</p>
-      <table>
-        <tr><th>Block / Column</th><th>Source — field · website</th></tr>
-        <tr><td>Overlap — Stock, Sector, Held by</td><td>Trendlyne MF holdings · trendlyne.com</td></tr>
-        <tr><td>Overlap — # funds</td><td><b>In-house</b> — count of funds holding the name across the 8 tracked funds</td></tr>
-        <tr><td>In-band — Stock, Sector, Held by</td><td>Trendlyne MF holdings · trendlyne.com</td></tr>
-        <tr><td>In-band — Mkt cap</td><td>Yahoo Finance market-cap / screener.in · finance.yahoo.com</td></tr>
-        <tr><td>Each fund top-10 — Stock, Weight, Sector</td><td>Trendlyne MF holdings (fund weight %) · trendlyne.com</td></tr>
-      </table>
-
-      <h3 style="font-size:13px">⑤ NSE Market Dashboard (Nifty 500)</h3>
-      <p class="muted" style="font-size:12px;margin:2px 0">Same engine as ②, run over the Nifty 500 (nse500.js). Every price/stage/RS field = <b>Yahoo Finance weekly closes</b> · finance.yahoo.com.</p>
-      <table>
-        <tr><th>Sub-tab</th><th>Column</th><th>Source — field · website</th></tr>
-        <tr><td rowspan="6"><b>Deep-Discount + 200-DMA</b></td><td>Stock</td><td>NSE symbol master (nse500.js)</td></tr>
-        <tr><td>Sector</td><td>NSE / screener.in classification</td></tr>
-        <tr><td>Mkt cap</td><td>Yahoo Finance market-cap / screener.in · finance.yahoo.com</td></tr>
-        <tr><td>off 3y high</td><td>Yahoo Finance weekly closes · finance.yahoo.com</td></tr>
-        <tr><td>off 52w high</td><td>Yahoo Finance weekly closes · finance.yahoo.com</td></tr>
-        <tr><td>vs 200-DMA</td><td>Yahoo Finance weekly closes → 40-wk SMA · finance.yahoo.com</td></tr>
-        <tr><td rowspan="7"><b>Sector Rotation</b></td><td>Sector</td><td>NSE / screener.in classification</td></tr>
-        <tr><td>avg RS</td><td><b>In-house</b> avg of Yahoo Finance RS percentiles in the sector · finance.yahoo.com</td></tr>
-        <tr><td>% Stage 2</td><td><b>In-house</b> — share of sector names in Stage 2 (Yahoo Finance)</td></tr>
-        <tr><td>RS Δ 1wk</td><td><b>In-house</b> — week-over-week change in avg RS (Yahoo Finance)</td></tr>
-        <tr><td>RS Δ 5wk</td><td><b>In-house</b> — 5-week change in avg RS (Yahoo Finance)</td></tr>
-        <tr><td>n</td><td><b>In-house</b> — count of names in the sector</td></tr>
-        <tr><td>quadrant</td><td><b>In-house</b> — leading/weakening/improving/lagging from avg RS + Δ</td></tr>
-        <tr><td rowspan="8"><b>RS / Stage grid</b></td><td>Stock</td><td>NSE symbol master (nse500.js)</td></tr>
-        <tr><td>Sector</td><td>NSE / screener.in classification</td></tr>
-        <tr><td>Price</td><td>Yahoo Finance weekly close · finance.yahoo.com</td></tr>
-        <tr><td>1wk</td><td>Yahoo Finance weekly closes — 1-week % change · finance.yahoo.com</td></tr>
-        <tr><td>RS</td><td>Yahoo Finance → IBD-style RS percentile within the 500 · finance.yahoo.com</td></tr>
-        <tr><td>Stage</td><td>Yahoo Finance weekly closes → stage on the 30-wk SMA · finance.yahoo.com</td></tr>
-        <tr><td>wks S2</td><td>Yahoo Finance — weeks in Stage 2 · finance.yahoo.com</td></tr>
-        <tr><td>off 52w</td><td>Yahoo Finance weekly closes · finance.yahoo.com</td></tr>
-      </table>
-
-      <h3 style="font-size:13px">⑥ Global Market Valuation (embedded — has its own Sources tab)</h3>
-      <p class="muted" style="font-size:12px;margin:2px 0">Full rated directory with links is inside sheet ⑥ → its own <b>Sources</b> tab; the column-level origins are:</p>
-      <table>
-        <tr><th>Column / field</th><th>Source — website</th></tr>
-        <tr><td>Index &amp; country current PE, 1/5/10/20-yr avg PE</td><td>worldperatio.com</td></tr>
-        <tr><td>Forward PE &amp; earnings-YoY (primary indexes)</td><td>Siblis Research</td></tr>
-        <tr><td>S&amp;P 500 forward PE cross-check / US PE 2nd source</td><td>GuruFocus / FactSet</td></tr>
-        <tr><td>India benchmark — Nifty PE + 1/5-yr avg, fundamentals</td><td>Trendlyne · niftyindices.com · screener.in</td></tr>
-        <tr><td>Company deep-dive — valuations, margins, ROCE/ROE, institutional %, growth</td><td>stockanalysis.com (Fiscal.ai / S&amp;P Global)</td></tr>
-        <tr><td>Official index PE anchors</td><td>TWSE · JPX · KRX · B3 · ADX · DFM</td></tr>
-        <tr><td>Currency (USD base, 5 anchor dates)</td><td>x-rates.com</td></tr>
-        <tr><td>Gold — USD/oz &amp; INR/10g</td><td>Fortune / JM Bullion (spot) · LBMA (history)</td></tr>
-        <tr><td>US index constituent weights</td><td>SlickCharts</td></tr>
-      </table>
-
-      <h3 style="font-size:13px">⑦ Concall Intelligence Center (embedded)</h3>
-      <p class="muted" style="font-size:12px;margin:2px 0">Only two sources, ever — figures tagged <b>CC</b> (concall.in) / <b>SCR</b> (screener.in); AI-generated transcripts, verify before acting.</p>
-      <table>
-        <tr><th>Column / field</th><th>Source — website</th></tr>
-        <tr><td>Company, sector, growth tier, guidance %</td><td>concall.in (transcripts) — tag CC</td></tr>
-        <tr><td>Sentiment (management vs investor)</td><td><b>In-house</b> from the concall.in transcript</td></tr>
-        <tr><td>Deep-dive fields — growth · leverage · plan · by-when · QoQ</td><td>concall.in (CC) + screener.in financials (SCR)</td></tr>
-      </table>
-
-      <h3 style="font-size:13px">⑧ PEAD · Results Monitor (embedded)</h3>
-      <p class="muted" style="font-size:12px;margin:2px 0">EVERY card in the <b>Financially Free PEAD feed</b> (Telegram) — all above-average by default, not just "Great Results"; cards are AI-generated — verify vs source PDF. Sector &amp; current PE from <b>screener.in / Trendlyne</b>; concall guidance mirrored from Sheet&nbsp;8.</p>
-      <table>
-        <tr><th>Column / field</th><th>Source — website</th></tr>
-        <tr><td>Company · Revenue · EBITDA% · Net&nbsp;Profit · EPS · MCap · PEAD score · Forward&nbsp;PE</td><td><b>Financially Free PEAD feed (every card)</b> — Telegram (financiallyfree.in) · AI-generated, verify vs source PDF</td></tr>
-        <tr><td>Sector (broad bucket) · current PE</td><td>screener.in / Trendlyne</td></tr>
-        <tr><td>QoQ / YoY growth · median sector growth · falling-margin &amp; rising-PAT call-outs · leader (highest PAT) · quarter history</td><td><b>In-house</b> — computed from the feed figures</td></tr>
-        <tr><td>Concall guidance</td><td>Concall Intelligence Center (Sheet&nbsp;8) — filled only after the company's call is analyzed</td></tr>
-      </table>
-    </div>
-  </section>
 
 </div>
 
@@ -3040,7 +2755,7 @@ window.PULSE_DATE="25 Nov 2026";   // set when the Pulse landing sheet (command_
     if(d){ var t=d.querySelector('.status-tag,[data-updated]'); if(t){ var mm=t.textContent.match(/(\d{1,2}\s+[A-Za-z]{3,}\s+\d{4}[^|<]*)/); if(mm) return mm[1].trim(); } } }catch(e){} return CONCALL_UPD; }
   var UPD={ scans:DATA.rundate, stage:DATA.rundate,
     holdings:((window.HOLDINGS_LEDGER&&window.HOLDINGS_LEDGER.lastUpdated)||window.UNIV_DATE||''), mf:(DATA.mf&&DATA.mf.asof)||'',
-    nse:(window.NSE&&window.NSE.date)||'', gmv:gmv(), daily:(window.DAILY_CHECKLIST_DATE||''), pulse:(window.PULSE_DATE||''), allsources:DATA.rundate };
+    nse:(window.NSE&&window.NSE.date)||'', gmv:gmv(), daily:(window.DAILY_CHECKLIST_DATE||''), };
   var STALE={mf:1};  // periodic source intentionally older than the engine run
   function paint(){ Object.keys(UPD).forEach(function(id){ var el=document.getElementById('st_'+id); if(!el)return;
     var v=(id==='gmv'?gmv():(id==='concall'?concall():UPD[id]))||'—'; el.textContent='Last updated: '+v;
@@ -3130,7 +2845,6 @@ window.PULSE_DATE="25 Nov 2026";   // set when the Pulse landing sheet (command_
     ['Concall guidance (Daily Watch)', window.CONCALL_DATE||'', 'daily'],
     ['Index & Macro + FX/Gold (Daily Watch, Global Val.)', window.DAILY_CHECKLIST_DATE||'', 'daily'],
     ['Holdings prices + MF NAVs', H, 'daily'],
-    ['Pulse (your book snapshot)', window.PULSE_DATE||'', 'daily'],
     ['Order Book (FF order tracker)', window.FF_DATE||'', 'weekly'],
     ['FF 10-Year valuation bands (Daily Watch)', window.FFVAL_DATE||'', 'fortnight'],
     ['Global index PEs \u2014 9 markets (Global Val.)', (function(){var g=gmvDate();var m=g.match(/\d{1,2}\s+[A-Za-z]{3,}\s+\d{4}/);return m?m[0]:'';})(), 'weekly'],
