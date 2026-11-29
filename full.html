@@ -2475,18 +2475,21 @@ function diaryEl(p,c){
     return '<div class="row"><span class="act '+cls+'">'+t.action+'</span>'+t.date+' · '+t.qty+' @ '+t.price+' — '+(t.reason||'')+
       ' <a class="link" style="float:right" onclick="delTxn(\''+p.id+'\',\''+t.date+'\','+t.qty+','+t.price+')">&times;</a></div>';
   }).join('');
-  var addf='<div class="formgrid" style="margin-top:8px">'+
+  var addf=' <span class="mini">Held '+c.qtyHeld+' · realized '+moneyMix(c.realized)+
+    ' · <a class="link" onclick="toggleAddTxn(\''+p.id+'\')">+ add transaction</a></span>'+
+    '<div id="addtxn_'+p.id+'" class="hidden">'+
+    '<div class="formgrid" style="margin-top:8px">'+
     '<input type="date" id="td_'+p.id+'">'+
     '<select id="ta_'+p.id+'"><option>BUY</option><option>ADD-UP</option><option>ADD-DOWN</option><option>SELL</option></select>'+
     '<input type="number" id="tq_'+p.id+'" placeholder="Qty">'+
     '<input type="number" id="tp_'+p.id+'" placeholder="Price">'+
     '<input id="tr_'+p.id+'" placeholder="Reason" style="grid-column:span 2">'+
-    '</div><button onclick="addTxn(\''+p.id+'\')">+ Log transaction</button>'+
-    ' <span class="mini">Held '+c.qtyHeld+' · realized '+moneyMix(c.realized)+'</span>';
+    '</div><button onclick="addTxn(\''+p.id+'\')">+ Log transaction</button></div>';
   wrap.innerHTML=head+rows+addf;
   return wrap;
 }
 function toggle(id){ var r=document.getElementById('dr_'+id); var ch=document.getElementById('ch_'+id); var open=r.style.display==='none'; r.style.display=open?'table-row':'none'; ch.innerHTML=open?'&#9662;':'&#9656;'; }
+function toggleAddTxn(id){ var e=document.getElementById('addtxn_'+id); if(!e)return; var opening=e.classList.contains('hidden'); e.classList.toggle('hidden'); if(opening){ var d=document.getElementById('td_'+id); if(d&&!d.value)d.value=new Date().toISOString().slice(0,10); var q=document.getElementById('tq_'+id); if(q)q.focus(); } }
 
 function showAdd(){ document.getElementById('addCard').classList.remove('hidden'); document.getElementById('aDate').value=new Date().toISOString().slice(0,10); document.getElementById('aSym').focus(); }
 function hideAdd(){ document.getElementById('addCard').classList.add('hidden'); }
