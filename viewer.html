@@ -2358,7 +2358,7 @@ function render(){
     var cg=cagrOf(p,c); var valForPct=toINR(p,(c.curVal!=null?c.curVal:c.costBasis)); var pcCap=totValPct?(100*valForPct/totValPct):null;
     var tr=document.createElement('tr');
     var pnlCls=c.pnlPct==null?'':(c.pnlPct>=0?'pos':'neg');
-    tr.innerHTML='<td><span class="sym" onclick="toggle(\''+p.id+'\')"><span class="chev" id="ch_'+p.id+'">&#9656;</span> '+p.sym+
+    tr.innerHTML='<td><span class="sym">'+p.sym+
        ' <span class="tag '+(p.market==='US'?'t-us':'t-in')+'">'+p.market+'</span>'+(p.review?'<span class="review-dot" title="Needs review"></span>':'')+'</span>'+
        '<div class="mini">'+(p.name||nameOf(p.sym))+' · '+(p.conviction||'')+'</div></td>'+
        '<td class="r">'+(p.market==='US'?'$':'₹')+ (c.avg?c.avg.toFixed(2):'—') +'</td>'+
@@ -2372,8 +2372,9 @@ function render(){
        '<td class="c">'+(fnd?'—':(st?'<span class="tag st'+st+'">S'+st+'</span>':'—'))+'</td>'+
        '<td class="c"><a class="link" onclick="openEdit(\''+p.id+'\')" title="Edit">&#9998;</a> <a class="link" onclick="delPos(\''+p.id+'\')" title="Delete">&times;</a></td>';
     tb.appendChild(tr);
-    var dr=document.createElement('tr'); dr.id='dr_'+p.id; dr.style.display='none';
-    var td=document.createElement('td'); td.colSpan=12; td.appendChild(diaryEl(p,c)); dr.appendChild(td); tb.appendChild(dr);
+    // Transaction diary removed from the holdings monitor (Gokul, 29 Nov 2026) — only the
+    // holding summary row is shown; no expandable diary, no add-transaction form. Edit the
+    // position via the ✎ edit modal; the diary data (txns) is still stored, just not rendered.
 
     totInv+=toINR(p,c.costBasis); if(c.curVal!=null){totCur+=toINR(p,c.curVal);} else {totCur+=toINR(p,c.costBasis);} if(c.unreal!=null)totUnreal+=toINR(p,c.unreal);
     if(c.cp==null) unpriced.push(p.sym); if(p.market==='US') usFX=true; if(p.type==='MF'&&!p.scheme) mfNoNav.push(p.sym);
