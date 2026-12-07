@@ -3154,13 +3154,21 @@ window.PULSE_DATE="25 Nov 2026";   // set when the Pulse landing sheet (command_
 window.VIEWER=true;
 (function(){
  function cap(n){return (n==null)?'—':Number(n).toLocaleString('en-IN');}
+ // Build the redacted holdings table. Idempotent + resilient: it re-applies whenever the
+ // section is missing our table (so a late data load, a tab re-render, or a slow device can
+ // never leave the friend's Holdings sheet blank or un-redacted).
  function red(){
-   var sec=document.getElementById('holdings'); if(!sec||sec.getAttribute('data-vred'))return;
-   if(typeof L==='undefined'||typeof window.metrics!=='function'||!L.positions)return;
-   var rows=L.positions.filter(function(p){return p.allocPct!=null;})
+   var sec=document.getElementById('holdings'); if(!sec) return false;
+   // already showing our redacted table -> nothing to do
+   if(sec.querySelector('[data-vtable]')) return true;
+   // ledger + metrics may not be ready yet (heavy page / slow device) -> try again later
+   var Lref=(typeof L!=='undefined'&&L)||window.L||(window.HOLDINGS_LEDGER);
+   var met=(typeof metrics==='function'&&metrics)||window.metrics;
+   if(!Lref||!Lref.positions||typeof met!=='function') return false;
+   var rows=Lref.positions.filter(function(p){return p.allocPct!=null;})
      .sort(function(a,b){return b.allocPct-a.allocPct;})
      .map(function(p){
-     var m=window.metrics(p)||{};
+     var m=met(p)||{};
      var stg=m.stage?('Stage '+m.stage):'—';
      var alloc=(p.allocPct!=null)?(p.allocPct.toFixed(1)+'%'):'—';
      return '<tr><td style="padding:8px 10px;border-bottom:1px solid #1f2b38"><b>'+p.sym+'</b></td>'+
@@ -3170,16 +3178,29 @@ window.VIEWER=true;
    }).join('');
    var badge=sec.querySelector('.sheetstamp');
    sec.innerHTML=''; if(badge)sec.appendChild(badge);
-   var d=document.createElement('div');
+   var d=document.createElement('div'); d.setAttribute('data-vtable','1');
    d.innerHTML='<h2 style="margin:12px 0 2px">Holdings</h2>'+
      '<p style="color:#8aa0b4;font-size:12.5px;margin:0 0 14px">Shared view — portfolio quantities, invested value, avg price and profit/loss are hidden. Shown: each stock’s % allocation of the portfolio, market cap and stage.</p>'+
      '<div style="overflow:auto;border:1px solid #1f2b38;border-radius:10px"><table style="width:100%;border-collapse:collapse;font-size:13px;color:#e7eef6">'+
      '<thead><tr style="color:#8aa0b4;font-size:11px;text-transform:uppercase;text-align:left">'+
      '<th style="padding:8px 10px">Stock</th><th style="padding:8px 10px;text-align:right">Allocation %</th><th style="padding:8px 10px;text-align:right">Mkt cap ₹cr</th><th style="padding:8px 10px">Stage</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
    sec.appendChild(d); sec.setAttribute('data-vred','1');
+   return true;
  }
- var n=0,iv=setInterval(function(){n++;try{red();}catch(e){} var s=document.getElementById('holdings'); if((s&&s.getAttribute('data-vred'))||n>50)clearInterval(iv);},250);
- window.addEventListener('load',red);
+ function ensure(){ try{ return red(); }catch(e){ return false; } }
+ // 1) Poll until applied, for up to 120s (covers slow phones / heavy first paint), then keep
+ //    a lightweight safety poll running so it can recover from any later re-render.
+ var tries=0;
+ var iv=setInterval(function(){ tries++; var ok=ensure(); if(ok && tries>4){ /* applied & settled */ } if(tries>400){ clearInterval(iv); setInterval(ensure, 2000); } }, 300);
+ window.addEventListener('load', ensure);
+ document.addEventListener('DOMContentLoaded', ensure);
+ // 2) Re-apply every time any sheet/tab is shown (clicking "Holdings Ledger" can re-render it).
+ if(typeof window.show==='function'){ var _show=window.show; window.show=function(){ var r=_show.apply(this,arguments); setTimeout(ensure,30); setTimeout(ensure,300); return r; }; }
+ document.addEventListener('click', function(ev){ var t=ev.target; if(t&&/holding/i.test((t.textContent||'')+(t.getAttribute&&t.getAttribute('onclick')||''))) setTimeout(ensure,50); }, true);
+ // 3) Watch the holdings section: if our table ever disappears, rebuild it.
+ function watch(){ var sec=document.getElementById('holdings'); if(!sec) { setTimeout(watch,500); return; }
+   try{ new MutationObserver(function(){ if(!sec.querySelector('[data-vtable]')) ensure(); }).observe(sec,{childList:true,subtree:true}); }catch(e){} }
+ watch();
 })();
 </script>
 <a href="/__logout" title="Sign out" style="position:fixed;top:10px;right:12px;z-index:99999;background:#1f2b38;color:#e7eef6;font:600 12px -apple-system,Segoe UI,Roboto,Arial,sans-serif;text-decoration:none;padding:7px 13px;border-radius:9px;border:1px solid #2dd4bf;box-shadow:0 2px 10px rgba(0,0,0,.4)">⏻ Sign out</a>
