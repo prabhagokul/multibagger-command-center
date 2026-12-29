@@ -185,11 +185,11 @@ function renderDeals(){
   const mf=r=&gt;(!mo||r.date.startsWith(mo));
   if(TAB==&#x27;Pledges&#x27;){
     head=&#x27;&lt;tr&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Event&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;th&gt;Holder&lt;/th&gt;&lt;th&gt;Group&lt;/th&gt;&lt;th&gt;Shares&lt;/th&gt;&lt;th&gt;% of co&lt;/th&gt;&lt;th&gt;Post-pledge %&lt;/th&gt;&lt;/tr&gt;&#x27;;
-    rows=DATA.pledges.filter(r=&gt;mf(r)&amp;&amp;matchq(r.stock+&#x27; &#x27;+r.holder,q));
+    rows=DATA.pledges.filter(r=&gt;mf(r)&amp;&amp;matchq(r.stock+&#x27; &#x27;+r.holder,q)).sort((a,b)=&gt;a.date&lt;b.date?1:a.date&gt;b.date?-1:0);
     B.innerHTML=rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${r.date}&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;tag ${r.event==&#x27;release&#x27;?&#x27;buy&#x27;:&#x27;sell&#x27;}&quot;&gt;${r.event}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${r.stock}&lt;/td&gt;&lt;td class=&quot;m&quot;&gt;${r.holder}&lt;/td&gt;&lt;td class=&quot;m&quot;&gt;${r.grp}&lt;/td&gt;&lt;td&gt;${fmt(r.shares)}&lt;/td&gt;&lt;td&gt;${fmt(r.pct,2)}%&lt;/td&gt;&lt;td&gt;${fmt(r.post,2)}%&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
   } else if(TAB==&#x27;SAST&#x27;){
     head=&#x27;&lt;tr&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Direction&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;th&gt;Holder&lt;/th&gt;&lt;th&gt;Group&lt;/th&gt;&lt;th&gt;Shares&lt;/th&gt;&lt;th&gt;Stake Δ&lt;/th&gt;&lt;th&gt;Before→After&lt;/th&gt;&lt;/tr&gt;&#x27;;
-    rows=DATA.sast.filter(r=&gt;mf(r)&amp;&amp;matchq(r.stock+&#x27; &#x27;+r.holder,q)&amp;&amp;(!sd||(sd==&#x27;Buy&#x27;?r.dir==&#x27;acquisition&#x27;:r.dir==&#x27;disposal&#x27;)));
+    rows=DATA.sast.filter(r=&gt;mf(r)&amp;&amp;matchq(r.stock+&#x27; &#x27;+r.holder,q)&amp;&amp;(!sd||(sd==&#x27;Buy&#x27;?r.dir==&#x27;acquisition&#x27;:r.dir==&#x27;disposal&#x27;))).sort((a,b)=&gt;a.date&lt;b.date?1:a.date&gt;b.date?-1:0);
     B.innerHTML=rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${r.date}&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;tag ${r.dir==&#x27;acquisition&#x27;?&#x27;buy&#x27;:&#x27;sell&#x27;}&quot;&gt;${r.dir}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${r.stock}&lt;/td&gt;&lt;td class=&quot;m&quot;&gt;${r.holder}&lt;/td&gt;&lt;td class=&quot;m&quot;&gt;${r.grp}&lt;/td&gt;&lt;td&gt;${fmt(r.shares)}&lt;/td&gt;&lt;td&gt;${fmt(r.chg,2)}pp&lt;/td&gt;&lt;td class=&quot;m&quot;&gt;${fmt(r.before,2)}→${fmt(r.after,2)}%&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
   } else {
     head=&#x27;&lt;tr&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;th&gt;Investor / Actor&lt;/th&gt;&lt;th&gt;Side&lt;/th&gt;&lt;th&gt;Qty&lt;/th&gt;&lt;th&gt;Price ₹&lt;/th&gt;&lt;th&gt;Value ₹cr&lt;/th&gt;&lt;th&gt;Detail&lt;/th&gt;&lt;/tr&gt;&#x27;;
@@ -201,7 +201,7 @@ function renderDeals(){
     else if(TAB==&#x27;Insider&#x27;)src=ins;
     else if(TAB==&#x27;Promoter&#x27;)src=ins.filter(r=&gt;r.promoter);
     rows=src.filter(r=&gt;mf(r)&amp;&amp;matchq(r.stock+&#x27; &#x27;+r._actor,q)&amp;&amp;(!sd||r.side==sd)&amp;&amp;((r.val||0)&gt;=mv));
-    rows.sort((a,b)=&gt;(b.val||0)-(a.val||0));
+    rows.sort((a,b)=&gt;a.date&lt;b.date?1:a.date&gt;b.date?-1:(b.val||0)-(a.val||0));
     B.innerHTML=rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${r.date}&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;tag&quot;&gt;${r._t}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${r.stock}&lt;/td&gt;&lt;td class=&quot;m&quot;&gt;${r._actor}&lt;/td&gt;&lt;td&gt;${sideTag(r.side)}&lt;/td&gt;&lt;td&gt;${fmt(r._q)}&lt;/td&gt;&lt;td&gt;${r._p==null?&#x27;—&#x27;:fmt(r._p,2)}&lt;/td&gt;&lt;td&gt;${fmt(r.val,1)}&lt;/td&gt;&lt;td class=&quot;m&quot;&gt;${r._det}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
   }
   H.innerHTML=head;
