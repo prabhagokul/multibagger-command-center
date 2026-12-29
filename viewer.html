@@ -216,7 +216,6 @@ const byName={}; Object.values(SIG).forEach(r=&gt;{byName[r.name.toUpperCase()]=
 function names(){const s=new Set();Object.values(SIG).forEach(r=&gt;{s.add(r.ticker);s.add(r.name);});
   [DATA.bulk,DATA.insider,DATA.pledges,DATA.sast].forEach(a=&gt;a.forEach(r=&gt;s.add(r.stock)));
   return [...s].sort();}
-document.getElementById(&#x27;names&#x27;).innerHTML=names().map(n=&gt;`&lt;option&gt;${n}&lt;/option&gt;`).join(&#x27;&#x27;);
 function norm(s){return (s||&#x27;&#x27;).toUpperCase().replace(/\b(LIMITED|LTD|THE)\b/g,&#x27;&#x27;).replace(/[^A-Z0-9]/g,&#x27;&#x27;).trim();}
 function resolve(q){q=q.trim();if(!q)return null;const U=q.toUpperCase();
   if(SIG[U])return SIG[U]; if(byName[U])return byName[U];
