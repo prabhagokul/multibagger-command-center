@@ -56,7 +56,7 @@ nav.tabs{display:flex;gap:7px;flex-wrap:wrap;padding:11px 20px;border-bottom:1px
         <div class="sm">advancing names · ₹500cr+ universe</div>
       </div>
     </div>
-    <div class="stamp">Combined 30 Dec 2026<br>5 sheets · see each tab date</div>
+    <div class="stamp">Combined 31 Dec 2026<br>5 sheets · see each tab date</div>
     <a href="/__logout" class="signout" title="Sign out of the site">⏻ Sign out</a>
   </header>
   <nav class="tabs">
@@ -307,7 +307,7 @@ td.det0{background:var(--card2)}
 &lt;h2&gt;Sector Breadth — Stage 2&lt;/h2&gt;
 &lt;div class=&quot;cap&quot;&gt;How many companies in each sector are in Stage 2. Sorted by the most Stage-2 names. &lt;b&gt;Click a sector&lt;/b&gt; to see its Stage-2 companies (≥₹500 cr).&lt;/div&gt;
 &lt;input id=&quot;brSearch&quot; placeholder=&quot;Search sector…&quot; oninput=&quot;renderBr()&quot; style=&quot;max-width:300px;margin-bottom:8px&quot;&gt;
-&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class=&quot;l&quot;&gt;Sector&lt;/th&gt;&lt;th&gt;Total companies&lt;/th&gt;&lt;th&gt;In Stage 2&lt;/th&gt;&lt;th&gt;Stage 2 %&lt;/th&gt;&lt;th class=&quot;l&quot;&gt;Breadth&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;brB&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class=&quot;l&quot;&gt;Sector&lt;/th&gt;&lt;th&gt;&lt;div class=&quot;thl&quot; onclick=&quot;sortBr(&#x27;cos&#x27;)&quot;&gt;Total companies&lt;span data-ar=&quot;cos&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/th&gt;&lt;th&gt;&lt;div class=&quot;thl&quot; onclick=&quot;sortBr(&#x27;s2n&#x27;)&quot;&gt;In Stage 2&lt;span data-ar=&quot;s2n&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;input type=&quot;number&quot; id=&quot;brMinN&quot; placeholder=&quot;&amp;ge; min&quot; oninput=&quot;renderBr()&quot; style=&quot;width:72px;font-size:11px;margin-top:3px&quot;&gt;&lt;/th&gt;&lt;th&gt;&lt;div class=&quot;thl&quot; onclick=&quot;sortBr(&#x27;s2pct&#x27;)&quot;&gt;Stage 2 %&lt;span data-ar=&quot;s2pct&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;input type=&quot;number&quot; id=&quot;brMinP&quot; placeholder=&quot;&amp;ge; min&quot; oninput=&quot;renderBr()&quot; style=&quot;width:72px;font-size:11px;margin-top:3px&quot;&gt;&lt;/th&gt;&lt;th class=&quot;l&quot;&gt;Breadth&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;brB&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;
 
 &lt;div class=&quot;panel&quot; id=&quot;p_dd&quot;&gt;&lt;div class=&quot;card&quot;&gt;
@@ -419,10 +419,17 @@ function renderRot(){
   buildTable(&#x27;rot&#x27;,rotCols,rows.slice().sort((a,b)=&gt;b.score-a.score),LEVEL==&#x27;sectors&#x27;?&#x27;sectors&#x27;:&#x27;industries&#x27;);
 }
 
+var brSort=&#x27;s2n&#x27;,brDir=-1;
+function sortBr(k){ if(brSort===k){brDir=-brDir;}else{brSort=k;brDir=-1;} renderBr(); }
 function renderBr(){
   const q=document.getElementById(&#x27;brSearch&#x27;).value.toLowerCase();
+  const eln=document.getElementById(&#x27;brMinN&#x27;), elp=document.getElementById(&#x27;brMinP&#x27;);
+  const mn=eln&amp;&amp;eln.value!==&#x27;&#x27;?parseFloat(eln.value):null;
+  const mp=elp&amp;&amp;elp.value!==&#x27;&#x27;?parseFloat(elp.value):null;
   const mx=Math.max(...D.breadth.map(b=&gt;b.s2n));
-  const rows=D.breadth.filter(b=&gt;!q||b.name.toLowerCase().includes(q));
+  let rows=D.breadth.filter(b=&gt;(!q||b.name.toLowerCase().includes(q))&amp;&amp;(mn==null||(b.s2n||0)&gt;=mn)&amp;&amp;(mp==null||(b.s2pct||0)&gt;=mp));
+  rows=rows.slice().sort((a,b)=&gt;brDir*(((a[brSort]||0)-(b[brSort]||0))));
+  document.querySelectorAll(&#x27;#p_br [data-ar]&#x27;).forEach(s=&gt;{s.textContent = s.getAttribute(&#x27;data-ar&#x27;)===brSort ? (brDir&lt;0?&#x27; \u2193&#x27;:&#x27; \u2191&#x27;) : &#x27;&#x27;;});
   document.getElementById(&#x27;brB&#x27;).innerHTML=rows.map(b=&gt;
     `&lt;tr class=&quot;brrow&quot; onclick=&quot;brExpand(&#x27;${b.name.replace(/&#x27;/g,&quot;\\&#x27;&quot;)}&#x27;,this)&quot;&gt;&lt;td class=&quot;l&quot;&gt;&lt;span class=&quot;chev&quot;&gt;▸&lt;/span&gt;${esc(b.name)}&lt;/td&gt;&lt;td&gt;${b.cos}&lt;/td&gt;&lt;td class=&quot;g&quot;&gt;&lt;b&gt;${b.s2n}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${fmt(b.s2pct)}%&lt;/td&gt;&lt;td class=&quot;l&quot;&gt;&lt;span class=&quot;bars&quot;&gt;&lt;i style=&quot;width:${Math.round(b.s2n/mx*100)}%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
 }
