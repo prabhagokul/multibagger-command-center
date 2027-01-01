@@ -40,7 +40,7 @@ nav.tabs{display:flex;gap:7px;flex-wrap:wrap;padding:11px 20px;border-bottom:1px
     <div class="logo"></div>
     <div>
       <h1>Multibagger Command Center <span style="color:var(--acc)">· New Model</span></h1>
-      <div class="sub">5 live sheets</div>
+      <div class="sub">6 live sheets</div>
     </div>
     <div class="spacer"></div>
     <div class="breadth" title="Companies in Weinstein Stage 2 (advancing) across the ₹500cr+ universe">
@@ -56,7 +56,7 @@ nav.tabs{display:flex;gap:7px;flex-wrap:wrap;padding:11px 20px;border-bottom:1px
         <div class="sm">advancing names · ₹500cr+ universe</div>
       </div>
     </div>
-    <div class="stamp">Combined 01 Jan 2027<br>5 sheets · see each tab date</div>
+    <div class="stamp">Combined 01 Jan 2027<br>6 sheets · see each tab date</div>
     <a href="/__logout" class="signout" title="Sign out of the site">⏻ Sign out</a>
   </header>
   <nav class="tabs">
@@ -65,6 +65,7 @@ nav.tabs{display:flex;gap:7px;flex-wrap:wrap;padding:11px 20px;border-bottom:1px
 <button class="navbtn" data-t="concall" onclick="showSheet('concall')"><span class="nlbl">③ Concall Guidance</span><span class="ndate">upd 30 Dec 2026</span></button>
 <button class="navbtn" data-t="stars" onclick="showSheet('stars')"><span class="nlbl">④ Superstar Investors</span><span class="ndate">upd 30 Dec 2026</span></button>
 <button class="navbtn" data-t="map" onclick="showSheet('map')"><span class="nlbl">⑤ Market Map</span><span class="ndate">upd 30 Dec 2026</span></button>
+<button class="navbtn" data-t="mood" onclick="showSheet('mood')"><span class="nlbl">⑥ Market Mood</span><span class="ndate">upd 31 Dec 2026</span></button>
   </nav>
   <div id="stage">
 <section class="panel on" id="p_deals"><iframe class="sheetframe" id="f_deals" srcdoc="&lt;!DOCTYPE html&gt;
@@ -1150,6 +1151,257 @@ renderTbl();
 requestAnimationFrame(drawTM);
 window.addEventListener(&#x27;resize&#x27;,function(){var on=document.querySelector(&#x27;.tab.on&#x27;).getAttribute(&#x27;data-v&#x27;);if(on===&#x27;tm&#x27;)drawTM();if(on===&#x27;sc&#x27;&amp;&amp;scReady)draw();});
 if(window.ResizeObserver){new ResizeObserver(function(){var on=document.querySelector(&#x27;.tab.on&#x27;).getAttribute(&#x27;data-v&#x27;);if(on===&#x27;tm&#x27;)drawTM();if(on===&#x27;sc&#x27;&amp;&amp;scReady)draw();}).observe(document.querySelector(&#x27;.wrap&#x27;));}
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></section>
+<section class="panel" id="p_mood"><iframe class="sheetframe" id="f_mood" data-doc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Market Mood&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#0b0f17;--card:#121826;--card2:#0f1420;--line:#1f2a3d;--ink:#e6edf7;--mut:#8aa0bd;--acc:#5b9dff;--grn:#2ec48c;--red:#ff6b6b;--amb:#ffb454;--rule:#ffd23f;--gfill:#1f7a55;--rfill:#c0392b}
+html[data-theme=&quot;light&quot;]{--bg:#f4f6fb;--card:#ffffff;--card2:#f0f3f9;--line:#dde3ee;--ink:#1a2233;--mut:#5a6b85;--acc:#2f6fe0;--grn:#128a5f;--red:#d2443e;--amb:#b5790f;--rule:#b5790f;--gfill:#2ea66f;--rfill:#d2443e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:0 0 60px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;gap:12px;padding:20px 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+h1{margin:0;font-size:21px;letter-spacing:.3px}.sub{color:var(--mut);font-size:12.5px}.spacer{flex:1}
+.themebtn{cursor:pointer;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink);font-size:13px}
+.sheetstamp{color:var(--mut);font-size:11.5px;margin-right:6px}
+.top3{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.gauge{width:300px;text-align:center}
+.gauge .t{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.gv{font-size:52px;font-weight:800;line-height:1;margin-top:4px}
+.gz{font-weight:700;letter-spacing:.04em}
+.gx{display:inline-block;margin-top:9px;background:rgba(46,196,140,.12);border:1px solid #1c4034;color:var(--grn);font-size:11px;padding:3px 10px;border-radius:13px}
+.mom{flex:1;min-width:300px}
+.mg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.st{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.st .l{font-size:10.5px;color:var(--mut)}.st .v{font-size:18px;font-weight:700;margin-top:2px}
+.comp{flex:1;min-width:300px}
+.ct{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:9px}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.cname{width:124px;font-size:11px;color:var(--ink)}
+.cbar{flex:1;height:9px;background:var(--card2);border-radius:5px;overflow:hidden;min-width:30px}.cbar&gt;i{display:block;height:100%;border-radius:5px}
+.cval{width:24px;text-align:right;font-size:11.5px;font-weight:700}.cw{width:30px;text-align:right;font-size:10px;color:var(--mut)}
+.cc{width:34px;text-align:right;font-size:11.5px;font-weight:700;color:var(--ink)}
+.chead{display:flex;align-items:center;gap:8px;font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.chead .cname{width:124px}.chead .cbar{background:transparent}
+.leg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:12.5px;color:var(--mut);line-height:1.7}
+.leg b{color:var(--ink)}.sw{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin-bottom:16px}
+.chh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.cht{font-size:14px;font-weight:600}
+.chv{font-size:13px;font-weight:600}
+.chf{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
+.chf .v{color:var(--acc)}
+.g{color:var(--grn)}.r{color:var(--red)}.a{color:var(--amb)}.m{color:var(--mut)}
+.pend{background:var(--card2);border:1px dashed var(--line);border-radius:14px;padding:13px 16px;margin-bottom:16px;color:var(--mut);font-size:12.5px}
+.pend b{color:var(--amb)}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header class=&quot;top&quot;&gt;
+&lt;div&gt;&lt;h1&gt;Market Mood&lt;/h1&gt;&lt;div class=&quot;sub&quot;&gt;Breadth over the ₹500cr+ universe · one-year history&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;spacer&quot;&gt;&lt;/div&gt;
+&lt;span class=&quot;sheetstamp&quot; id=&quot;stamp&quot;&gt;&lt;/span&gt;
+&lt;button class=&quot;themebtn&quot; id=&quot;themebtn&quot; onclick=&quot;toggleTheme()&quot;&gt;☀ Light&lt;/button&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;top3&quot;&gt;
+ &lt;div class=&quot;card gauge&quot;&gt;
+   &lt;div class=&quot;t&quot;&gt;Market Mood&lt;/div&gt;
+   &lt;div id=&quot;gaugeArc&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;gv r&quot; id=&quot;gv&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;gz r&quot; id=&quot;gz&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;m&quot; id=&quot;gpct&quot; style=&quot;font-size:11px;margin-top:3px&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;gx&quot; id=&quot;gx&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;m&quot; style=&quot;font-size:10px;margin-top:6px&quot;&gt;gauge = TheWrap whole-market model&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;card mom&quot;&gt;
+   &lt;div class=&quot;ct&quot;&gt;Broader market &amp;amp; momentum&lt;/div&gt;
+   &lt;div class=&quot;mg&quot; id=&quot;momGrid&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;card comp&quot;&gt;
+   &lt;div class=&quot;ct&quot;&gt;Mood components (7) — score × weight&lt;/div&gt;
+   &lt;div id=&quot;compList&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;leg&quot;&gt;
+ &lt;b&gt;How to read every graph&lt;/b&gt; — all computed over the ₹500cr+ universe (~2,000 names; 1,819 with price history):&lt;br&gt;
+ &lt;span class=&quot;sw&quot; style=&quot;background:var(--gfill)&quot;&gt;&lt;/span&gt;&lt;b&gt;Green&lt;/b&gt; = above the line (healthy) &amp;nbsp;&amp;nbsp;
+ &lt;span class=&quot;sw&quot; style=&quot;background:var(--rfill)&quot;&gt;&lt;/span&gt;&lt;b&gt;Red&lt;/b&gt; = below the line (painful zone)&lt;br&gt;
+ &lt;span style=&quot;color:var(--rule)&quot;&gt;┈┈&lt;/span&gt; &lt;b&gt;50% rule&lt;/b&gt; — on the 20 / 50 / 200-DMA charts only; a break below is your cash signal. &amp;nbsp;
+ &lt;span style=&quot;color:var(--mut)&quot;&gt;┄┄&lt;/span&gt; zero divider on the net chart. White dot = today. Full last year, X-axis = months, Y-axis = values.
+&lt;/div&gt;
+
+&lt;div id=&quot;charts&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const D={&quot;asof&quot;:&quot;31 Dec 2026&quot;,&quot;universe&quot;:&quot;~2,000 (1,819 priced)&quot;,&quot;mood&quot;:31,&quot;moodZone&quot;:&quot;Fear&quot;,&quot;moodPct&quot;:18,&quot;moodChgM&quot;:-10,&quot;tickertape&quot;:44.6,&quot;components&quot;:[[&quot;Stage-2 participation&quot;,19,30],[&quot;Trend participation&quot;,30,20],[&quot;Momentum &amp; RS&quot;,46,20],[&quot;Leadership (NH vs NL)&quot;,21,10],[&quot;Froth (RSI&gt;80)&quot;,13,10],[&quot;Money flow&quot;,71,5],[&quot;Distribution (selling)&quot;,60,5]],&quot;nifty&quot;:&quot;25,306&quot;,&quot;nifty_chg&quot;:&quot;+0.0%&quot;,&quot;advancing&quot;:63,&quot;stage2&quot;:19.4,&quot;delivery&quot;:62.5,&quot;hiNow&quot;:29,&quot;loNow&quot;:70,&quot;dates&quot;:[&quot;2025-12-22&quot;,&quot;2025-12-30&quot;,&quot;2026-01-06&quot;,&quot;2026-01-13&quot;,&quot;2026-01-21&quot;,&quot;2026-01-29&quot;,&quot;2026-02-04&quot;,&quot;2026-02-11&quot;,&quot;2026-02-18&quot;,&quot;2026-02-25&quot;,&quot;2026-03-05&quot;,&quot;2026-03-12&quot;,&quot;2026-03-19&quot;,&quot;2026-03-27&quot;,&quot;2026-04-07&quot;,&quot;2026-04-15&quot;,&quot;2026-04-22&quot;,&quot;2026-04-29&quot;,&quot;2026-05-07&quot;,&quot;2026-05-14&quot;,&quot;2026-05-21&quot;,&quot;2026-05-29&quot;,&quot;2026-06-05&quot;,&quot;2026-06-12&quot;,&quot;2026-06-19&quot;,&quot;2026-06-29&quot;,&quot;2026-07-06&quot;,&quot;2026-07-13&quot;,&quot;2026-07-23&quot;,&quot;2026-07-30&quot;,&quot;2026-08-06&quot;,&quot;2026-08-13&quot;,&quot;2026-08-20&quot;,&quot;2026-08-27&quot;,&quot;2026-09-03&quot;,&quot;2026-09-10&quot;,&quot;2026-09-18&quot;,&quot;2026-09-25&quot;,&quot;2026-10-05&quot;,&quot;2026-10-12&quot;,&quot;2026-10-19&quot;,&quot;2026-10-27&quot;,&quot;2026-11-03&quot;,&quot;2026-11-09&quot;,&quot;2026-11-17&quot;,&quot;2026-11-25&quot;,&quot;2026-12-02&quot;,&quot;2026-12-09&quot;,&quot;2026-12-16&quot;,&quot;2026-12-23&quot;,&quot;2026-12-31&quot;],&quot;a20&quot;:[48.01,40.53,51.83,22.63,8.9,19.11,60.05,72.97,60.71,37.08,16.85,18.66,14.01,17.67,57.42,95.48,95.98,86.09,84.38,40.33,41.07,44.85,47.02,52.74,74,57.86,67.01,60.89,34.57,39.48,58.82,50.09,46.48,44.77,42.83,40.82,39.22,39.66,25.42,29.19,25.9,18.61,35.28,63.04,63.87,42.34,46.97,45.27,34.38,29.69,23.53],&quot;a50&quot;:[29.94,28.69,37.04,23.37,12.47,18.12,37.44,51.26,43.51,35.89,23.45,21.68,16.28,15.46,28.11,72.16,82.58,81.21,90.1,74.49,71.2,71.07,63.03,56.28,67.65,58.07,65.94,67.34,52.86,52.5,61.45,53.68,50.24,49.06,47.18,44.86,41.12,41.17,30.95,29.51,25.49,17.51,23.55,39.51,42.89,37.56,45.08,48.37,40.92,35.74,30.02],&quot;a200&quot;:[39.88,36.77,39.68,30.73,21.5,23.7,29.86,34.16,31.38,28.36,22.04,20.3,16.81,15.8,19.45,31.42,39.45,40.97,51.23,42.16,42.56,44.93,46.32,47.31,54.74,53.26,58.96,60.3,55.23,57.02,61.72,59.81,59.45,59.97,59.21,57.28,55.59,54.95,49.15,48.62,47.4,39.22,41.43,48.87,49.03,44.88,46.5,47.29,44.02,39.84,35.73],&quot;hi&quot;:[43,33,56,17,7,35,34,48,47,46,22,22,10,13,15,64,75,69,114,44,62,54,49,51,92,69,88,78,41,45,83,69,79,58,81,59,71,52,37,44,23,16,30,59,48,35,55,62,30,39,29],&quot;lo&quot;:[11,54,54,128,309,101,16,21,28,116,147,134,225,332,9,2,3,1,2,11,11,27,13,5,4,16,6,4,25,13,5,13,15,24,22,49,25,39,105,61,99,80,26,7,21,50,17,33,75,68,70],&quot;net52&quot;:[32,-21,2,-111,-302,-66,18,27,19,-70,-125,-112,-215,-319,6,62,72,68,112,33,51,27,36,46,88,53,82,74,16,32,78,56,64,34,59,10,46,13,-68,-17,-76,-64,4,52,27,-15,38,29,-45,-29,-41],&quot;obp&quot;:[0.38,0.38,1.01,0.44,0.31,0.5,0.5,0.69,0.69,0.62,0.37,0.44,0.31,0.25,0.37,0.87,2.1,2.04,3.38,1.34,1.16,1.34,1.52,0.67,1.34,0.85,1.27,0.79,0.73,0.48,1.15,1.44,1.86,1.14,1.37,1.03,1.08,0.62,0.96,0.73,0.34,0.11,0,0.44,0.55,0.33,0.66,0.72,0.88,0.49,0.22],&quot;osp&quot;:[2.27,5.04,3.08,12.85,39.79,14.78,2.25,1.44,2.68,7.37,16.35,11.71,10.64,11.3,1.12,0.06,0.06,0.12,0.31,0.98,1.16,1.4,1.46,0.91,0.43,1.4,0.73,0.49,3.57,2.6,1.02,2.11,3.49,3.18,5.08,6.73,6.31,4.42,12.78,9.04,8.02,14.02,5.61,1.72,1.16,4.74,1.6,2.04,5.55,8.58,12.48],&quot;obNow&quot;:4,&quot;osNow&quot;:227,&quot;obMed&quot;:0.69,&quot;osMed&quot;:3.08,&quot;obZone&quot;:1.1,&quot;osZone&quot;:8.0,&quot;tcr&quot;:[198324,216755,202104,210325,204874,240189,239795,220933,240325,295415,226642,212598,210798,244392,207944,243390,250758,243576,237908,217782,230817,255630,188751,276741,272703,436022,421688,391428,294758,383261,271191,329638,354473,383872,392718,397903,379349,361935,333289,383484,419932,328412,333801,307150,334954,352084,345646,356947,309480,387648,383484,407332,470626,458920,385163,472856,342747,405119,476300,556240,472110,588502,486305,543944,553829,600092,607452,735187,598032,814839,639683,594852,641440,700013,591696,662867,705869,688319,745584,610914,599917,665889,639270,697224,640115,788184,596030,712821,673633,710498,752931,834252,681983,805347,796768,1006249,905802,1000456,1350681,1348521,1282557,1223329,1098884,1337272,1374552,1449445,1627464,1398947,1330687,1567915,1554694,1315716,1321391,1439017,1627217,1339630,1232735,1283551,1168843,1384861,1292243,1211220,981367,978642,1159065,1353967,912411,1201108,1160846,1020626,1004997,1028583,879339,1321442,1309016,1526432,1684493,1670807,1343519,1482906,2079594,2491181,2457671,1857039,2120196,2467941,2905226,3061577],&quot;tstartY&quot;:2012,&quot;tstartM&quot;:4};
+document.getElementById(&#x27;stamp&#x27;).textContent=&#x27;Last updated: &#x27;+D.asof;
+
+(function(){
+ document.getElementById(&#x27;gv&#x27;).textContent=D.mood;
+ document.getElementById(&#x27;gz&#x27;).textContent=D.moodZone.toUpperCase();
+ document.getElementById(&#x27;gpct&#x27;).textContent=D.moodPct+&#x27;th percentile · &#x27;+D.moodChgM+&#x27; in a month&#x27;;
+ document.getElementById(&#x27;gx&#x27;).textContent=&#x27;✓ Tickertape MMI &#x27;+D.tickertape+&#x27; (fear)&#x27;;
+ var f=D.mood/100;var A=Math.PI*(1-f);var cx=110,cy=112,R=92;var x2=cx+R*Math.cos(A),y2=cy-R*Math.sin(A);
+ var col=D.mood&lt;45?&#x27;var(--red)&#x27;:(D.mood&lt;55?&#x27;var(--amb)&#x27;:&#x27;var(--grn)&#x27;);
+ document.getElementById(&#x27;gaugeArc&#x27;).innerHTML=&#x27;&lt;svg width=&quot;220&quot; height=&quot;120&quot; viewBox=&quot;0 0 220 120&quot;&gt;&#x27;
+  +&#x27;&lt;path d=&quot;M18 112 A92 92 0 0 1 202 112&quot; fill=&quot;none&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;15&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;
+  +&#x27;&lt;path d=&quot;M18 112 A92 92 0 0 1 &#x27;+x2.toFixed(1)+&#x27; &#x27;+y2.toFixed(1)+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+col+&#x27;&quot; stroke-width=&quot;15&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;
+  +&#x27;&lt;circle cx=&quot;&#x27;+x2.toFixed(1)+&#x27;&quot; cy=&quot;&#x27;+y2.toFixed(1)+&#x27;&quot; r=&quot;6.5&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&#x27;;
+ var m=[[&#x27;Nifty 50&#x27;,D.nifty+&#x27; &lt;span class=g style=&quot;font-size:12px&quot;&gt;&#x27;+D.nifty_chg+&#x27;&lt;/span&gt;&#x27;,&#x27;&#x27;],
+        [&#x27;Advancing %&#x27;,D.advancing+&#x27;%&#x27;,&#x27;g&#x27;],[&#x27;Stage-2 partic.&#x27;,D.stage2+&#x27;%&#x27;,&#x27;r&#x27;],
+        [&#x27;Delivery median&#x27;,D.delivery+&#x27;%&#x27;,&#x27;&#x27;],[&#x27;New 52-wk highs&#x27;,D.hiNow,&#x27;g&#x27;],[&#x27;New 52-wk lows&#x27;,D.loNow,&#x27;r&#x27;]];
+ document.getElementById(&#x27;momGrid&#x27;).innerHTML=m.map(function(x){return &#x27;&lt;div class=&quot;st&quot;&gt;&lt;div class=&quot;l&quot;&gt;&#x27;+x[0]+&#x27;&lt;/div&gt;&lt;div class=&quot;v &#x27;+x[2]+&#x27;&quot;&gt;&#x27;+x[1]+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;}).join(&#x27;&#x27;);
+ function col7(v){return v&lt;25?&#x27;var(--red)&#x27;:v&lt;40?&#x27;var(--amb)&#x27;:v&lt;55?&#x27;#ffd23f&#x27;:&#x27;var(--grn)&#x27;;}
+ var tot=0;
+ var head=&#x27;&lt;div class=&quot;chead&quot;&gt;&lt;div class=&quot;cname&quot;&gt;Component&lt;/div&gt;&lt;div class=&quot;cbar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cval&quot;&gt;Score&lt;/div&gt;&lt;div class=&quot;cw&quot;&gt;Wt&lt;/div&gt;&lt;div class=&quot;cc&quot;&gt;Pts&lt;/div&gt;&lt;/div&gt;&#x27;;
+ var rows=D.components.map(function(c){var contrib=c[1]*c[2]/100;tot+=contrib;
+   return &#x27;&lt;div class=&quot;crow&quot;&gt;&lt;div class=&quot;cname&quot;&gt;&#x27;+c[0]+&#x27;&lt;/div&gt;&lt;div class=&quot;cbar&quot;&gt;&lt;i style=&quot;width:&#x27;+c[1]+&#x27;%;background:&#x27;+col7(c[1])+&#x27;&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;cval&quot; style=&quot;color:&#x27;+col7(c[1])+&#x27;&quot;&gt;&#x27;+c[1]+&#x27;&lt;/div&gt;&lt;div class=&quot;cw&quot;&gt;×&#x27;+c[2]+&#x27;%&lt;/div&gt;&lt;div class=&quot;cc&quot;&gt;&#x27;+contrib.toFixed(1)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+ }).join(&#x27;&#x27;);
+ var totrow=&#x27;&lt;div class=&quot;crow&quot; style=&quot;border-top:1px solid var(--line);margin-top:5px;padding-top:7px&quot;&gt;&lt;div class=&quot;cname&quot; style=&quot;font-weight:700&quot;&gt;Market Mood = sum&lt;/div&gt;&lt;div class=&quot;cbar&quot; style=&quot;background:transparent&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cval&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cw&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cc&quot; style=&quot;font-weight:800;color:var(--acc);font-size:14px&quot;&gt;&#x27;+Math.round(tot)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+ document.getElementById(&#x27;compList&#x27;).innerHTML=head+rows+totrow+&#x27;&lt;div style=&quot;font-size:10px;color:var(--mut);margin-top:6px&quot;&gt;Mood = Σ (each score × its weight). Scores &amp;amp; weights are TheWrap’s whole-market model.&lt;/div&gt;&#x27;;
+})();
+
+var PW=1000,PH=260,ML=50,MR=18,MT=16,MB=34;
+var IW=PW-ML-MR, IH=PH-MT-MB;
+var MON=[&#x27;Jan&#x27;,&#x27;Feb&#x27;,&#x27;Mar&#x27;,&#x27;Apr&#x27;,&#x27;May&#x27;,&#x27;Jun&#x27;,&#x27;Jul&#x27;,&#x27;Aug&#x27;,&#x27;Sep&#x27;,&#x27;Oct&#x27;,&#x27;Nov&#x27;,&#x27;Dec&#x27;];
+function fmt(v){var a=Math.abs(v);if(a&gt;=1000)return (v/1000).toFixed(1)+&#x27;k&#x27;;return (Math.round(v*10)/10).toString();}
+function axisFrame(vmin,vmax,ysuf){
+ var s=&#x27;&#x27;;
+ s+=&#x27;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+MT+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+IH+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;var(--mut)&quot; stroke-width=&quot;1.1&quot;/&gt;&#x27;;
+ for(var k=0;k&lt;=4;k++){var v=vmin+(vmax-vmin)*k/4;var y=MT+IH*(1-k/4);
+   if(k&gt;0&amp;&amp;k&lt;4)s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+y.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+y.toFixed(1)+&#x27;&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;0.6&quot; stroke-dasharray=&quot;2 4&quot; opacity=&quot;0.6&quot;/&gt;&#x27;;
+   s+=&#x27;&lt;text x=&quot;&#x27;+(ML-7)+&#x27;&quot; y=&quot;&#x27;+(y+3.2).toFixed(1)+&#x27;&quot; fill=&quot;var(--mut)&quot; font-size=&quot;11&quot; text-anchor=&quot;end&quot;&gt;&#x27;+fmt(v)+(ysuf||&#x27;&#x27;)+&#x27;&lt;/text&gt;&#x27;;
+ }
+ var seen={};for(var i=0;i&lt;D.dates.length;i++){var mk=D.dates[i].slice(0,7);if(!seen[mk]){seen[mk]=1;var x=ML+IW*i/(D.dates.length-1);var lab=MON[parseInt(D.dates[i].slice(5,7),10)-1];s+=&#x27;&lt;line x1=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y1=&quot;&#x27;+(MT+IH)+&#x27;&quot; x2=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y2=&quot;&#x27;+(MT+IH+4)+&#x27;&quot; stroke=&quot;var(--mut)&quot; stroke-width=&quot;0.8&quot;/&gt;&#x27;;s+=&#x27;&lt;text x=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y=&quot;&#x27;+(MT+IH+17)+&#x27;&quot; fill=&quot;var(--mut)&quot; font-size=&quot;10&quot; text-anchor=&quot;middle&quot;&gt;&#x27;+lab+&#x27;&lt;/text&gt;&#x27;;}}
+ return s;
+}
+function areaChart(vals,vmin,vmax,divider,rule,ysuf){
+ var n=vals.length;function X(i){return ML+IW*i/(n-1);}function Y(v){return MT+IH*(1-(v-vmin)/(vmax-vmin));}
+ var dY=Y(divider);var pts=vals.map(function(v,i){return [X(i),Y(v)];});
+ var line=pts.map(function(p){return p[0].toFixed(1)+&#x27;,&#x27;+p[1].toFixed(1);}).join(&#x27; &#x27;);
+ var poly=line+&#x27; &#x27;+pts[n-1][0].toFixed(1)+&#x27;,&#x27;+dY.toFixed(1)+&#x27; &#x27;+pts[0][0].toFixed(1)+&#x27;,&#x27;+dY.toFixed(1);
+ var u=&#x27;c&#x27;+Math.floor(Math.random()*1e6);
+ var s=&#x27;&lt;svg viewBox=&quot;0 0 &#x27;+PW+&#x27; &#x27;+PH+&#x27;&quot; width=&quot;100%&quot; style=&quot;display:block&quot;&gt;&#x27;;
+ s+=axisFrame(vmin,vmax,ysuf);
+ s+=&#x27;&lt;defs&gt;&lt;clipPath id=&quot;t&#x27;+u+&#x27;&quot;&gt;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+MT+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+(dY-MT).toFixed(1)+&#x27;&quot;/&gt;&lt;/clipPath&gt;&#x27;;
+ s+=&#x27;&lt;clipPath id=&quot;b&#x27;+u+&#x27;&quot;&gt;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+dY.toFixed(1)+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+(MT+IH-dY).toFixed(1)+&#x27;&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;&#x27;;
+ s+=&#x27;&lt;polygon points=&quot;&#x27;+poly+&#x27;&quot; fill=&quot;var(--gfill)&quot; opacity=&quot;0.55&quot; clip-path=&quot;url(#t&#x27;+u+&#x27;)&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;polygon points=&quot;&#x27;+poly+&#x27;&quot; fill=&quot;var(--rfill)&quot; opacity=&quot;0.55&quot; clip-path=&quot;url(#b&#x27;+u+&#x27;)&quot;/&gt;&#x27;;
+ if(rule!=null){var ry=Y(rule);
+   s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+ry.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+ry.toFixed(1)+&#x27;&quot; stroke=&quot;var(--rule)&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;3 3&quot;/&gt;&#x27;;
+   s+=&#x27;&lt;text x=&quot;&#x27;+(ML+IW-4)+&#x27;&quot; y=&quot;&#x27;+(ry-4).toFixed(1)+&#x27;&quot; fill=&quot;var(--rule)&quot; font-size=&quot;11&quot; text-anchor=&quot;end&quot; font-weight=&quot;700&quot;&gt;&#x27;+rule+&#x27;% rule&lt;/text&gt;&#x27;;
+ } else {
+   s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+dY.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+dY.toFixed(1)+&#x27;&quot; stroke=&quot;var(--mut)&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;4 4&quot;/&gt;&#x27;;
+ }
+ s+=&#x27;&lt;polyline points=&quot;&#x27;+line+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;#eef3fb&quot; stroke-width=&quot;1.6&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;circle cx=&quot;&#x27;+pts[n-1][0].toFixed(1)+&#x27;&quot; cy=&quot;&#x27;+pts[n-1][1].toFixed(1)+&#x27;&quot; r=&quot;3.8&quot; fill=&quot;#fff&quot; stroke=&quot;#000&quot; stroke-width=&quot;0.5&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;/svg&gt;&#x27;;return s;
+}
+function areaChartT(vals,vmin,vmax,thresh,aboveColor,threshLabel,ysuf){
+ var n=vals.length;function X(i){return ML+IW*i/(n-1);}function Y(v){return MT+IH*(1-(v-vmin)/(vmax-vmin));}
+ var tY=Y(thresh);var pts=vals.map(function(v,i){return [X(i),Y(v)];});
+ var line=pts.map(function(p){return p[0].toFixed(1)+&#x27;,&#x27;+p[1].toFixed(1);}).join(&#x27; &#x27;);
+ var poly=line+&#x27; &#x27;+pts[n-1][0].toFixed(1)+&#x27;,&#x27;+tY.toFixed(1)+&#x27; &#x27;+pts[0][0].toFixed(1)+&#x27;,&#x27;+tY.toFixed(1);
+ var u=&#x27;c&#x27;+Math.floor(Math.random()*1e6);
+ var s=&#x27;&lt;svg viewBox=&quot;0 0 &#x27;+PW+&#x27; &#x27;+PH+&#x27;&quot; width=&quot;100%&quot; style=&quot;display:block&quot;&gt;&#x27;;
+ s+=axisFrame(vmin,vmax,ysuf);
+ s+=&#x27;&lt;defs&gt;&lt;clipPath id=&quot;t&#x27;+u+&#x27;&quot;&gt;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+MT+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+(tY-MT).toFixed(1)+&#x27;&quot;/&gt;&lt;/clipPath&gt;&#x27;;
+ s+=&#x27;&lt;clipPath id=&quot;b&#x27;+u+&#x27;&quot;&gt;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+tY.toFixed(1)+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+(MT+IH-tY).toFixed(1)+&#x27;&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;&#x27;;
+ s+=&#x27;&lt;polygon points=&quot;&#x27;+poly+&#x27;&quot; fill=&quot;&#x27;+aboveColor+&#x27;&quot; opacity=&quot;0.6&quot; clip-path=&quot;url(#t&#x27;+u+&#x27;)&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;polygon points=&quot;&#x27;+poly+&#x27;&quot; fill=&quot;var(--gfill)&quot; opacity=&quot;0.5&quot; clip-path=&quot;url(#b&#x27;+u+&#x27;)&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+tY.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+tY.toFixed(1)+&#x27;&quot; stroke=&quot;&#x27;+aboveColor+&#x27;&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;3 3&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;text x=&quot;&#x27;+(ML+IW-4)+&#x27;&quot; y=&quot;&#x27;+(tY-4).toFixed(1)+&#x27;&quot; fill=&quot;&#x27;+aboveColor+&#x27;&quot; font-size=&quot;10.5&quot; text-anchor=&quot;end&quot; font-weight=&quot;700&quot;&gt;&#x27;+threshLabel+&#x27;&lt;/text&gt;&#x27;;
+ s+=&#x27;&lt;polyline points=&quot;&#x27;+line+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;#eef3fb&quot; stroke-width=&quot;1.6&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;circle cx=&quot;&#x27;+pts[n-1][0].toFixed(1)+&#x27;&quot; cy=&quot;&#x27;+pts[n-1][1].toFixed(1)+&#x27;&quot; r=&quot;3.8&quot; fill=&quot;#fff&quot; stroke=&quot;#000&quot; stroke-width=&quot;0.5&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;/svg&gt;&#x27;;return s;
+}
+// long multi-year monthly line (₹ lakh cr), X-axis = calendar years
+function lineYears(cr,startY,startM){
+ var n=cr.length;var vals=cr.map(function(v){return v/100000;}); // ₹ lakh cr
+ var vmin=0,vmax=Math.max.apply(null,vals)*1.12;
+ function X(i){return ML+IW*i/(n-1);}function Y(v){return MT+IH*(1-(v-vmin)/(vmax-vmin));}
+ var s=&#x27;&lt;svg viewBox=&quot;0 0 &#x27;+PW+&#x27; &#x27;+PH+&#x27;&quot; width=&quot;100%&quot; style=&quot;display:block&quot;&gt;&#x27;;
+ s+=&#x27;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+MT+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+IH+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;var(--mut)&quot; stroke-width=&quot;1.1&quot;/&gt;&#x27;;
+ for(var k=0;k&lt;=4;k++){var v=vmin+(vmax-vmin)*k/4;var y=MT+IH*(1-k/4);
+   if(k&gt;0&amp;&amp;k&lt;4)s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+y.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+y.toFixed(1)+&#x27;&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;0.6&quot; stroke-dasharray=&quot;2 4&quot; opacity=&quot;0.6&quot;/&gt;&#x27;;
+   s+=&#x27;&lt;text x=&quot;&#x27;+(ML-7)+&#x27;&quot; y=&quot;&#x27;+(y+3.2).toFixed(1)+&#x27;&quot; fill=&quot;var(--mut)&quot; font-size=&quot;11&quot; text-anchor=&quot;end&quot;&gt;&#x27;+(Math.round(v*10)/10)+&#x27;&lt;/text&gt;&#x27;;
+ }
+ for(var i=0;i&lt;n;i++){var mi=(startM-1)+i;var mo=mi%12+1;var yr=startY+Math.floor(mi/12);
+   if(mo===1){var x=X(i);s+=&#x27;&lt;line x1=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y1=&quot;&#x27;+(MT+IH)+&#x27;&quot; x2=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y2=&quot;&#x27;+(MT+IH+4)+&#x27;&quot; stroke=&quot;var(--mut)&quot; stroke-width=&quot;0.8&quot;/&gt;&#x27;;s+=&#x27;&lt;text x=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y=&quot;&#x27;+(MT+IH+16)+&#x27;&quot; fill=&quot;var(--mut)&quot; font-size=&quot;9.5&quot; text-anchor=&quot;middle&quot;&gt;&#x27;+yr+&#x27;&lt;/text&gt;&#x27;;}}
+ var pts=vals.map(function(v,i){return [X(i),Y(v)];});
+ var line=pts.map(function(p){return p[0].toFixed(1)+&#x27;,&#x27;+p[1].toFixed(1);}).join(&#x27; &#x27;);
+ var area=line+&#x27; &#x27;+pts[n-1][0].toFixed(1)+&#x27;,&#x27;+(MT+IH)+&#x27; &#x27;+pts[0][0].toFixed(1)+&#x27;,&#x27;+(MT+IH);
+ s+=&#x27;&lt;polygon points=&quot;&#x27;+area+&#x27;&quot; fill=&quot;var(--acc)&quot; opacity=&quot;0.18&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;polyline points=&quot;&#x27;+line+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;var(--acc)&quot; stroke-width=&quot;1.7&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;circle cx=&quot;&#x27;+pts[n-1][0].toFixed(1)+&#x27;&quot; cy=&quot;&#x27;+pts[n-1][1].toFixed(1)+&#x27;&quot; r=&quot;3.8&quot; fill=&quot;#fff&quot; stroke=&quot;#000&quot; stroke-width=&quot;0.5&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;text x=&quot;&#x27;+(ML+6)+&#x27;&quot; y=&quot;&#x27;+(MT+13)+&#x27;&quot; fill=&quot;var(--mut)&quot; font-size=&quot;10&quot;&gt;₹ lakh crore / month&lt;/text&gt;&#x27;;
+ s+=&#x27;&lt;/svg&gt;&#x27;;return s;
+}
+// mirror oscillator: overbought positive (up), oversold negative (down) around a zero line
+function obosMirror(ob,os,vmin,vmax,obZone,osZone){
+ var n=ob.length;function X(i){return ML+IW*i/(n-1);}function Y(v){return MT+IH*(1-(v-vmin)/(vmax-vmin));}
+ var colOB=&#x27;var(--amb)&#x27;,colOS=&#x27;var(--red)&#x27;;
+ var s=&#x27;&lt;svg viewBox=&quot;0 0 &#x27;+PW+&#x27; &#x27;+PH+&#x27;&quot; width=&quot;100%&quot; style=&quot;display:block&quot;&gt;&#x27;;
+ // border + x month labels (custom y labels below show absolute %)
+ s+=&#x27;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+MT+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+IH+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;var(--mut)&quot; stroke-width=&quot;1.1&quot;/&gt;&#x27;;
+ // y gridlines/labels (show absolute magnitude, since down = oversold)
+ for(var k=0;k&lt;=4;k++){var v=vmin+(vmax-vmin)*k/4;var y=MT+IH*(1-k/4);
+   if(k&gt;0&amp;&amp;k&lt;4)s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+y.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+y.toFixed(1)+&#x27;&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;0.6&quot; stroke-dasharray=&quot;2 4&quot; opacity=&quot;0.6&quot;/&gt;&#x27;;
+   s+=&#x27;&lt;text x=&quot;&#x27;+(ML-7)+&#x27;&quot; y=&quot;&#x27;+(y+3.2).toFixed(1)+&#x27;&quot; fill=&quot;var(--mut)&quot; font-size=&quot;11&quot; text-anchor=&quot;end&quot;&gt;&#x27;+Math.abs(Math.round(v))+&#x27;%&lt;/text&gt;&#x27;;
+ }
+ var seen={};for(var i=0;i&lt;D.dates.length;i++){var mk=D.dates[i].slice(0,7);if(!seen[mk]){seen[mk]=1;var x=ML+IW*i/(D.dates.length-1);var lab=MON[parseInt(D.dates[i].slice(5,7),10)-1];s+=&#x27;&lt;text x=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y=&quot;&#x27;+(MT+IH+16)+&#x27;&quot; fill=&quot;var(--mut)&quot; font-size=&quot;10&quot; text-anchor=&quot;middle&quot;&gt;&#x27;+lab+&#x27;&lt;/text&gt;&#x27;;}}
+ // zero line (bold)
+ var zy=Y(0);
+ s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+zy.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+zy.toFixed(1)+&#x27;&quot; stroke=&quot;var(--ink)&quot; stroke-width=&quot;1.2&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;text x=&quot;&#x27;+(ML+6)+&#x27;&quot; y=&quot;&#x27;+(zy-4).toFixed(1)+&#x27;&quot; fill=&quot;var(--amb)&quot; font-size=&quot;10&quot;&gt;↑ overbought&lt;/text&gt;&#x27;;
+ s+=&#x27;&lt;text x=&quot;&#x27;+(ML+6)+&#x27;&quot; y=&quot;&#x27;+(zy+13).toFixed(1)+&#x27;&quot; fill=&quot;var(--red)&quot; font-size=&quot;10&quot;&gt;↓ oversold&lt;/text&gt;&#x27;;
+ // zone lines (top-quartile of the year) + faint shaded zones
+ var oy=Y(-osZone), by=Y(obZone);
+ s+=&#x27;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+oy.toFixed(1)+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+(MT+IH-oy).toFixed(1)+&#x27;&quot; fill=&quot;var(--red)&quot; opacity=&quot;0.10&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+oy.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+oy.toFixed(1)+&#x27;&quot; stroke=&quot;var(--red)&quot; stroke-width=&quot;1.3&quot; stroke-dasharray=&quot;5 3&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;text x=&quot;&#x27;+(ML+IW-4)+&#x27;&quot; y=&quot;&#x27;+(oy-4).toFixed(1)+&#x27;&quot; fill=&quot;var(--red)&quot; font-size=&quot;10.5&quot; text-anchor=&quot;end&quot; font-weight=&quot;700&quot;&gt;OVERSOLD ZONE ≥&#x27;+osZone+&#x27;%&lt;/text&gt;&#x27;;
+ s+=&#x27;&lt;rect x=&quot;&#x27;+ML+&#x27;&quot; y=&quot;&#x27;+MT+&#x27;&quot; width=&quot;&#x27;+IW+&#x27;&quot; height=&quot;&#x27;+(by-MT).toFixed(1)+&#x27;&quot; fill=&quot;var(--amb)&quot; opacity=&quot;0.10&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;line x1=&quot;&#x27;+ML+&#x27;&quot; y1=&quot;&#x27;+by.toFixed(1)+&#x27;&quot; x2=&quot;&#x27;+(ML+IW)+&#x27;&quot; y2=&quot;&#x27;+by.toFixed(1)+&#x27;&quot; stroke=&quot;var(--amb)&quot; stroke-width=&quot;1.3&quot; stroke-dasharray=&quot;5 3&quot;/&gt;&#x27;;
+ s+=&#x27;&lt;text x=&quot;&#x27;+(ML+IW-4)+&#x27;&quot; y=&quot;&#x27;+(by-4).toFixed(1)+&#x27;&quot; fill=&quot;var(--amb)&quot; font-size=&quot;10.5&quot; text-anchor=&quot;end&quot; font-weight=&quot;700&quot;&gt;OVERBOUGHT ZONE ≥&#x27;+obZone+&#x27;%&lt;/text&gt;&#x27;;
+ function clamp(v){return Math.max(vmin,Math.min(vmax,v));}
+ function fillpoly(arr,col,sign){var pts=arr.map(function(v,i){return [X(i),Y(clamp(sign*v))];});var line=pts.map(function(p){return p[0].toFixed(1)+&#x27;,&#x27;+p[1].toFixed(1);}).join(&#x27; &#x27;);var poly=line+&#x27; &#x27;+pts[n-1][0].toFixed(1)+&#x27;,&#x27;+zy.toFixed(1)+&#x27; &#x27;+pts[0][0].toFixed(1)+&#x27;,&#x27;+zy.toFixed(1);return &#x27;&lt;polygon points=&quot;&#x27;+poly+&#x27;&quot; fill=&quot;&#x27;+col+&#x27;&quot; opacity=&quot;0.5&quot;/&gt;&lt;polyline points=&quot;&#x27;+line+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+col+&#x27;&quot; stroke-width=&quot;1.6&quot;/&gt;&#x27;+&#x27;&lt;circle cx=&quot;&#x27;+pts[n-1][0].toFixed(1)+&#x27;&quot; cy=&quot;&#x27;+pts[n-1][1].toFixed(1)+&#x27;&quot; r=&quot;3.6&quot; fill=&quot;&#x27;+col+&#x27;&quot; stroke=&quot;#fff&quot; stroke-width=&quot;0.8&quot;/&gt;&#x27;;}
+ s+=fillpoly(os,colOS,-1);
+ s+=fillpoly(ob,colOB,1);
+ // annotate any clipped oversold peaks (beyond the zoomed axis)
+ for(var i=0;i&lt;n;i++){ if(os[i]&gt; -vmin+0.5){ var x=X(i); s+=&#x27;&lt;text x=&quot;&#x27;+x.toFixed(1)+&#x27;&quot; y=&quot;&#x27;+(MT+IH-4).toFixed(1)+&#x27;&quot; fill=&quot;var(--red)&quot; font-size=&quot;9.5&quot; text-anchor=&quot;middle&quot; font-weight=&quot;700&quot;&gt;↓&#x27;+Math.round(os[i])+&#x27;%&lt;/text&gt;&#x27;; } }
+ s+=&#x27;&lt;/svg&gt;&#x27;;return s;
+}
+function card(title,cur,body,foot){
+ return &#x27;&lt;div class=&quot;ch&quot;&gt;&lt;div class=&quot;chh&quot;&gt;&lt;div class=&quot;cht&quot;&gt;&#x27;+title+&#x27;&lt;/div&gt;&lt;div class=&quot;chv&quot;&gt;&#x27;+cur+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;+body+&#x27;&lt;div class=&quot;chf&quot;&gt;&#x27;+foot+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+}
+function card(title,cur,body,foot){
+ return &#x27;&lt;div class=&quot;ch&quot;&gt;&lt;div class=&quot;chh&quot;&gt;&lt;div class=&quot;cht&quot;&gt;&#x27;+title+&#x27;&lt;/div&gt;&lt;div class=&quot;chv&quot;&gt;&#x27;+cur+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;+body+&#x27;&lt;div class=&quot;chf&quot;&gt;&#x27;+foot+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+}
+
+var V=&#x27;&lt;span class=&quot;v&quot;&gt;&#x27;,VE=&#x27;&lt;/span&gt;&#x27;;
+var out=&#x27;&#x27;;
+out+=card(&#x27;% of stocks above 200-DMA&#x27;,&#x27;now &lt;b class=&quot;r&quot;&gt;&#x27;+D.a200[50]+&#x27;%&lt;/b&gt;&#x27;,
+  areaChart(D.a200,0,100,50,50,&#x27;&#x27;),&#x27;₹500cr+ universe (SMA, Yahoo) · &#x27;+V+&#x27;✓ TheWrap whole-market + NSE&#x27;+VE);
+out+=card(&#x27;% of stocks above 50-DMA&#x27;,&#x27;now &lt;b class=&quot;r&quot;&gt;&#x27;+D.a50[50]+&#x27;%&lt;/b&gt; · below 50%&#x27;,
+  areaChart(D.a50,0,100,50,50,&#x27;&#x27;),&#x27;₹500cr+ universe (SMA, Yahoo)&#x27;+&#x27;&#x27;);
+out+=card(&#x27;% of stocks above 20-DMA&#x27;,&#x27;now &lt;b class=&quot;r&quot;&gt;&#x27;+D.a20[50]+&#x27;%&lt;/b&gt; · below 50%&#x27;,
+  areaChart(D.a20,0,100,50,50,&#x27;&#x27;),&#x27;₹500cr+ universe (SMA, Yahoo)&#x27;+&#x27;&#x27;);
+out+=card(&#x27;52-week highs minus lows (net)&#x27;,&#x27;now &lt;b class=&quot;r&quot;&gt;&#x27;+D.net52[50]+&#x27;&lt;/b&gt; (&#x27;+D.hiNow+&#x27; hi / &#x27;+D.loNow+&#x27; lo)&#x27;,
+  areaChart(D.net52,-360,160,0,null,&#x27;&#x27;),&#x27;₹500cr+ universe · &#x27;+V+&#x27;✓ NSE direct 51 / 139 (whole market)&#x27;+VE+&#x27; · zero line = divider&#x27;);
+var zoneNow=(D.osp[50]&gt;=D.osZone)?&#x27;&lt;b class=&quot;r&quot;&gt;IN THE OVERSOLD ZONE&lt;/b&gt;&#x27;:((D.obp[50]&gt;=D.obZone)?&#x27;&lt;b class=&quot;a&quot;&gt;IN THE OVERBOUGHT ZONE&lt;/b&gt;&#x27;:&#x27;&lt;b class=&quot;m&quot;&gt;NEUTRAL&lt;/b&gt;&#x27;);
+out+=card(&#x27;Overbought vs Oversold — % of stocks (RSI &amp;gt; 80 / &amp;lt; 30)&#x27;,
+  &#x27;Currently: &#x27;+zoneNow+&#x27; &amp;nbsp;· OS &lt;b class=&quot;r&quot;&gt;&#x27;+D.osp[50]+&#x27;%&lt;/b&gt; / OB &lt;b class=&quot;a&quot;&gt;&#x27;+D.obp[50]+&#x27;%&lt;/b&gt;&#x27;,
+  obosMirror(D.obp,D.osp,-20,5,D.obZone,D.osZone),
+  &#x27;₹500cr+ universe (Wilder RSI, Yahoo) · cross below the red line = oversold zone (washout) · cross above the amber line = overbought zone · zone = this year’s top quartile&#x27;);
+document.getElementById(&#x27;charts&#x27;).innerHTML=out;
+
+function toggleTheme(){var h=document.documentElement;var d=h.getAttribute(&#x27;data-theme&#x27;)===&#x27;dark&#x27;;h.setAttribute(&#x27;data-theme&#x27;,d?&#x27;light&#x27;:&#x27;dark&#x27;);document.getElementById(&#x27;themebtn&#x27;).textContent=d?&#x27;☽ Dark&#x27;:&#x27;☀ Light&#x27;;}
 &lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;"></iframe></section>
   </div>
